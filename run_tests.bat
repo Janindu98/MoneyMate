@@ -8,7 +8,8 @@ echo.
 echo Running automated execution test cases across all modules...
 echo.
 
-node Test/runner.js
+cd /d "%~dp0"
+node "%~dp0Test\runner.js"
 
 if %ERRORLEVEL% EQU 0 (
     echo.
