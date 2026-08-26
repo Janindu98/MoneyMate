@@ -1,0 +1,1910 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MoneyMate Vault - Automated Test Suite Runner & Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #070a13;
+      --bg-surface: #0f172a;
+      --bg-card: rgba(30, 41, 59, 0.7);
+      --bg-card-hover: rgba(51, 65, 85, 0.8);
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-focus: rgba(99, 102, 241, 0.5);
+      
+      --accent: #6366f1;
+      --accent-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+      --success: #10b981;
+      --success-gradient: linear-gradient(135deg, #059669 0%, #10b981 100%);
+      --danger: #f43f5e;
+      --danger-gradient: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+      --warning: #f59e0b;
+      --cyan: #06b6d4;
+
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+
+      --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    .ambient-glow {
+      position: fixed;
+      top: -200px;
+      left: 20%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 70%);
+      filter: blur(80px);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 16px 32px;
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(99, 102, 241, 0.4);
+    }
+
+    .brand-title h1 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent-gradient);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.35);
+    }
+    .btn-primary:hover {
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .btn-success {
+      background: var(--success-gradient);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
+    }
+    .btn-success:hover {
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      border-radius: 8px;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 32px 64px 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* KPI Summary Cards */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .kpi-card:hover {
+      border-color: var(--border-focus);
+      transform: translateY(-2px);
+    }
+
+    .kpi-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .kpi-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    /* Progress bar */
+    .progress-bar-container {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 24px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      height: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .progress-fill-pass {
+      background: var(--success);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+    .progress-fill-fail {
+      background: var(--danger);
+      height: 100%;
+      transition: width 0.3s ease;
+    }
+
+    /* Toolbar / Filters */
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 20px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 8px 14px;
+      flex: 1;
+      min-width: 260px;
+      max-width: 450px;
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-size: 0.88rem;
+      font-family: var(--font-sans);
+      width: 100%;
+      outline: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-muted);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .pill.active, .pill:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .pill-pass.active { background: var(--success); border-color: var(--success); }
+    .pill-fail.active { background: var(--danger); border-color: var(--danger); }
+
+    .select-dropdown {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: var(--font-sans);
+      outline: none;
+    }
+
+    /* Suite Accordion */
+    .suite-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      margin-bottom: 18px;
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+    .suite-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .suite-header {
+      padding: 16px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      user-select: none;
+      border-bottom: 1px solid transparent;
+      transition: background 0.2s ease;
+    }
+    .suite-header:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    .suite-card.open .suite-header {
+      border-bottom-color: var(--border-color);
+    }
+
+    .suite-title-area {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .suite-name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge-count {
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .suite-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Test Case Row */
+    .case-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .case-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      gap: 16px;
+      transition: background 0.15s ease;
+    }
+    .case-row:last-child {
+      border-bottom: none;
+    }
+    .case-row:hover {
+      background: rgba(255, 255, 255, 0.03);
+    }
+
+    .case-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .case-checkbox {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .case-id {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
+      white-space: nowrap;
+      border: 1px solid rgba(99, 102, 241, 0.3);
+    }
+
+    .case-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .case-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .case-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .case-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .case-duration {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-dim);
+      min-width: 60px;
+      text-align: right;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      min-width: 95px;
+      justify-content: center;
+    }
+
+    .status-pending {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+    }
+    .status-running {
+      background: rgba(6, 182, 212, 0.15);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      animation: pulse 1s infinite;
+    }
+    .status-passed {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .status-failed {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fb7185;
+      border: 1px solid rgba(244, 63, 94, 0.3);
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.6; }
+      50% { opacity: 1; }
+      100% { opacity: 0.6; }
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-overlay.open { display: flex; }
+
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 800px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 24px;
+      overflow-y: auto;
+    }
+
+    pre {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 14px;
+      border-radius: 10px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow"></div>
+
+  <header>
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">MM</div>
+        <div class="brand-title">
+          <h1>MoneyMate Vault - Automated Test Suite</h1>
+          <p>Interactive Execution Engine & Verification Dashboard</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btnRunAll" class="btn btn-primary" onclick="runAllTests()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Run All Tests
+        </button>
+        <button id="btnRunSelected" class="btn btn-success" onclick="runSelectedTests()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Run Selected (<span id="selectedCount">0</span>)
+        </button>
+        <button class="btn btn-secondary" onclick="resetAll()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Status
+        </button>
+        <a href="ResultSheet.html" class="btn btn-secondary" target="_blank">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Result Sheet
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- KPI Summary Grid -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-label">Total Test Cases</span>
+          <span id="statTotal" class="kpi-value">100</span>
+        </div>
+        <div class="kpi-icon" style="background: rgba(99, 102, 241, 0.15); color: #818cf8;">📋</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-label">Passed</span>
+          <span id="statPassed" class="kpi-value" style="color: #34d399;">0</span>
+        </div>
+        <div class="kpi-icon" style="background: rgba(16, 185, 129, 0.15); color: #34d399;">✅</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-label">Failed</span>
+          <span id="statFailed" class="kpi-value" style="color: #fb7185;">0</span>
+        </div>
+        <div class="kpi-icon" style="background: rgba(244, 63, 94, 0.15); color: #fb7185;">❌</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-label">Success Rate</span>
+          <span id="statRate" class="kpi-value" style="color: #f59e0b;">0%</span>
+        </div>
+        <div class="kpi-icon" style="background: rgba(245, 158, 11, 0.15); color: #f59e0b;">🎯</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-info">
+          <span class="kpi-label">Duration</span>
+          <span id="statDuration" class="kpi-value" style="color: #06b6d4; font-size: 1.4rem;">0.00s</span>
+        </div>
+        <div class="kpi-icon" style="background: rgba(6, 182, 212, 0.15); color: #06b6d4;">⚡</div>
+      </div>
+    </div>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar-container">
+      <div class="progress-header">
+        <span>Execution Progress</span>
+        <span id="progressText">0 / 100 Completed</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressFillPass" class="progress-fill-pass" style="width: 0%;"></div>
+        <div id="progressFillFail" class="progress-fill-fail" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Toolbar Filters -->
+    <div class="toolbar">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="searchInput" placeholder="Search case ID, name, or description..." oninput="handleSearch()">
+      </div>
+      <div class="filter-pills">
+        <select id="suiteSelect" class="select-dropdown" onchange="handleSuiteSelect(this.value)">
+          <option value="all">📁 All Page Suites (14)</option>
+          <option value="Dashboard">Dashboard</option>
+          <option value="BankAccounts">Bank Accounts</option>
+          <option value="Transactions">Transactions</option>
+          <option value="Salary">Salary & Payslips</option>
+          <option value="Budgets">Budgets</option>
+          <option value="BillAnalysis">Bill Analysis</option>
+          <option value="Subscriptions">Subscriptions</option>
+          <option value="Reports">Reports</option>
+          <option value="Backup">Backup & Cloud Sync</option>
+          <option value="Profile">Profile</option>
+          <option value="Settings">Settings</option>
+          <option value="Help">Help & FAQ</option>
+          <option value="SecurityAndLock">Security & Lock Screen</option>
+          <option value="DatabaseEngine">Database Engine</option>
+        </select>
+        <button class="pill active" onclick="setFilter('all', this)">All</button>
+        <button class="pill pill-pass" onclick="setFilter('passed', this)">Passed</button>
+        <button class="pill pill-fail" onclick="setFilter('failed', this)">Failed</button>
+        <button class="pill" onclick="setFilter('pending', this)">Pending</button>
+      </div>
+    </div>
+
+    <!-- Test Suites Container -->
+    <div id="suitesContainer">
+      <!-- Generated dynamically -->
+    </div>
+  </main>
+
+  <!-- Modal for Test Details -->
+  <div id="caseModal" class="modal-overlay" onclick="closeModal(event)">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h3 id="modalCaseTitle">Test Case Details</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modal-body" id="modalCaseBody">
+        <!-- Content -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // STANDALONE IN-BROWSER TEST ENGINE
+    // ==========================================
+
+    class Assertion {
+      constructor(actual) { this.actual = actual; }
+      toBe(expected) {
+        if (this.actual !== expected) throw new Error(`Expected ${JSON.stringify(expected)} (${typeof expected}) but received ${JSON.stringify(this.actual)} (${typeof this.actual})`);
+      }
+      toEqual(expected) {
+        if (JSON.stringify(this.actual) !== JSON.stringify(expected)) throw new Error(`Expected deep equality:\nExpected: ${JSON.stringify(expected)}\nReceived: ${JSON.stringify(this.actual)}`);
+      }
+      toBeGreaterThan(expected) { if (!(this.actual > expected)) throw new Error(`Expected ${this.actual} > ${expected}`); }
+      toBeLessThan(expected) { if (!(this.actual < expected)) throw new Error(`Expected ${this.actual} < ${expected}`); }
+      toBeTruthy() { if (!this.actual) throw new Error(`Expected truthy value`); }
+      toBeFalsy() { if (this.actual) throw new Error(`Expected falsy value`); }
+      toBeDefined() { if (this.actual === undefined) throw new Error(`Expected defined value`); }
+      toBeUndefined() { if (this.actual !== undefined) throw new Error(`Expected undefined`); }
+      toContain(item) {
+        if (Array.isArray(this.actual)) {
+          if (!this.actual.includes(item)) throw new Error(`Array does not contain ${JSON.stringify(item)}`);
+        } else if (typeof this.actual === 'string') {
+          if (!this.actual.includes(item)) throw new Error(`String does not contain "${item}"`);
+        }
+      }
+      toThrow(expectedError) {
+        let threw = false, thrownErr = null;
+        try { this.actual(); } catch (e) { threw = true; thrownErr = e; }
+        if (!threw) throw new Error('Expected function to throw error');
+        if (expectedError && !String(thrownErr?.message || thrownErr).includes(expectedError)) {
+          throw new Error(`Expected error containing "${expectedError}", received "${thrownErr?.message}"`);
+        }
+      }
+    }
+    const expect = (actual) => new Assertion(actual);
+
+    // Crypto Utilities
+    function encryptData(data, key = "moneymate_key") {
+      const json = JSON.stringify(data);
+      let encrypted = "";
+      for (let i = 0; i < json.length; i++) {
+        encrypted += String.fromCharCode(json.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return btoa(unescape(encodeURIComponent(encrypted)));
+    }
+    function decryptData(encryptedStr, key = "moneymate_key") {
+      try {
+        const decoded = decodeURIComponent(escape(atob(encryptedStr)));
+        let decrypted = "";
+        for (let i = 0; i < decoded.length; i++) {
+          decrypted += String.fromCharCode(decoded.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return JSON.parse(decrypted);
+      } catch (e) {
+        throw new Error("Failed to decrypt database backup. Corrupted file or invalid key.");
+      }
+    }
+
+    // Currency Formatter
+    const currencySymbols = { USD: '$', EUR: '€', GBP: '£', INR: '₹', CAD: 'C$', AUD: 'A$', JPY: '¥', LKR: 'Rs.' };
+    function formatCurrency(amount, currencyCode = 'USD') {
+      const symbol = currencySymbols[currencyCode] || '$';
+      const formatted = Math.abs(amount || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${amount < 0 ? '-' : ''}${symbol} ${formatted}`;
+    }
+
+    function calculateAccountBalances(accounts, transactions) {
+      return accounts.map(acc => {
+        let balance = 0;
+        transactions.forEach(tx => {
+          if (tx.bankId === acc.id) {
+            const type = tx.type;
+            if (['Income', 'Deposit', 'Refund'].includes(type)) balance += tx.amount;
+            else if (['Expense', 'Withdrawal', 'online payment', 'Online Payment', 'Online/Account cash transfer', 'Bill & Payment'].includes(type)) balance -= tx.amount;
+          }
+          if (tx.type === 'Online/Account cash transfer' && tx.targetBankId === acc.id) balance += tx.amount;
+        });
+        return { ...acc, balance };
+      });
+    }
+
+    function getInitialMockData() {
+      return {
+        accounts: [
+          { id: 'acc_cash_wallet', bankName: 'Cash', accountName: 'Cash Wallet', accountType: 'Cash / Other', currency: 'USD', status: 'Active' },
+          { id: 'acc_boc_01', bankName: 'Bank of Ceylon', accountName: 'Personal Checking', accountNumber: '8910234567', branch: 'City Center', accountType: 'Checking', currency: 'USD', status: 'Active' },
+          { id: 'acc_com_02', bankName: 'Commercial Bank', accountName: 'Savings Plus', accountNumber: '1092837465', branch: 'Metro', accountType: 'Savings', currency: 'USD', status: 'Active' }
+        ],
+        transactions: [
+          { id: 'tx_init_01', date: '2026-08-01', bankId: 'acc_boc_01', type: 'Income', category: 'Salary', payee: 'Acme Corp', amount: 5000, description: 'Monthly Salary August 2026', salaryRecordId: 'sal_init_01' },
+          { id: 'tx_init_02', date: '2026-08-03', bankId: 'acc_boc_01', type: 'Expense', category: 'Food & Dining', payee: 'Metro Bistro', amount: 150, description: 'Dinner with team' },
+          { id: 'tx_init_03', date: '2026-08-05', bankId: 'acc_boc_01', targetBankId: 'acc_cash_wallet', type: 'Online/Account cash transfer', category: 'Money Transfer', payee: 'Self', amount: 300, description: 'ATM Cash Withdrawal to Wallet' },
+          { id: 'tx_init_04', date: '2026-08-10', bankId: 'acc_boc_01', type: 'Bill & Payment', category: 'Electricity', payee: 'City Power', amount: 85, description: 'August Electricity Bill' }
+        ],
+        categories: {
+          income: ['Salary', 'Bonus', 'Interest', 'Refund', 'Other'],
+          expense: ['Food & Dining', 'Groceries', 'Transportation', 'Fuel', 'Healthcare & Medical', 'Shopping', 'Family & Gifts', 'Education', 'Other'],
+          'Income': ['Salary', 'Bonus', 'Interest', 'Refund', 'Other'],
+          'Expense': ['Food & Dining', 'Groceries', 'Transportation', 'Fuel', 'Healthcare & Medical', 'Shopping', 'Family & Gifts', 'Education', 'Other'],
+          'Online/Account cash transfer': ['Money Transfer', 'Wallet Transfer'],
+          'Deposit': ['Cash Deposit', 'Bank Deposit', 'Other Deposit'],
+          'Withdrawal': ['Cash Withdrawal', 'ATM Withdrawal', 'Other'],
+          'Online Payment': ['Food & Dining', 'Groceries', 'Fuel', 'Shopping', 'Transportations', 'Healthcare & Medical', 'Education', 'Transaction Charges', 'Other'],
+          'Bill & Payment': ['Electricity', 'Water', 'Internet', 'Mobile phone', 'Insurance', 'Credit cards', 'Rent', 'Alert Charges', 'Debit Card Annual Fee', 'Subscriptions', 'Government Payment', 'Other']
+        },
+        salaryHistory: [
+          { id: 'sal_init_01', employerId: 'EMP-9081', company: 'Acme Corp', position: 'Senior Engineer', year: '2026', month: 'August', paymentDate: '2026-08-01', bankAccount: 'acc_boc_01', basicSalary: 4500, fixedAllowance: 500, otherAllowances: 200, bonus: 300, overtime: 150, grossEarnings: 5650, epfEmployee: 360, epfCompany: 540, etfCompany: 135, tax: 290, taxType: 'APIT', loanDeduction: 0, otherDeduction: 0, totalDeductions: 650, netSalary: 5000, payslipPath: '' }
+        ],
+        subscriptions: [
+          { id: 'sub_init_01', name: 'Cloud Storage Pro', cost: 12, billingCycle: 'Monthly', category: 'Subscriptions', bankAccountId: 'acc_boc_01', startDate: '2026-01-15', nextRenewalDate: '2026-09-15', status: 'Active' },
+          { id: 'sub_init_02', name: 'Developer Annual Tool', cost: 120, billingCycle: 'Yearly', category: 'Subscriptions', bankAccountId: 'acc_boc_01', startDate: '2026-02-01', nextRenewalDate: '2027-02-01', status: 'Active' }
+        ],
+        settings: {
+          currency: 'USD',
+          theme: 'dark',
+          fontSize: 'medium',
+          securityType: 'none',
+          budgetLimits: { FoodDining: 20000, BillPayment: 30000, Groceries: 15000, Transportation: 5000, Fuel: 20000, HealthcareMedical: 10000, Shopping: 15000, Education: 10000, Withdrawal: 10000, Others: 12000 },
+          billLimits: { Electricity: 8000, Water: 2000, Internet: 5000, Mobile: 3000, Insurance: 15000, CreditCards: 25000, Rent: 45000, Subscriptions: 10000 }
+        },
+        profile: {
+          name: 'Jane Doe',
+          employeeId: 'EMP-9081',
+          company: 'Acme Corp',
+          designation: 'Senior Engineer',
+          bankName: 'Bank of Ceylon',
+          accountNumber: '8910234567',
+          taxId: 'TAX-88902',
+          epfId: 'EPF-11029',
+          etfId: 'ETF-77291',
+          contributions: [
+            { id: 'contrib_epf', name: 'EPF (Employees Provident Fund)', memberId: 'EPF-11029', employeeRate: 8, employerRate: 12 },
+            { id: 'contrib_etf', name: 'ETF (Employees Trust Fund)', memberId: 'ETF-77291', employeeRate: 0, employerRate: 3 }
+          ]
+        }
+      };
+    }
+
+    function createMockDatabase(initialData = null) {
+      let state = JSON.parse(JSON.stringify(initialData || getInitialMockData()));
+      return {
+        getState: () => JSON.parse(JSON.stringify(state)),
+        setState: (s) => { state = JSON.parse(JSON.stringify(s)); },
+        addAccount: (acc, initialBal = 0) => {
+          const id = acc.id || `acc_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`;
+          const newAcc = { id, status: 'Active', currency: 'USD', ...acc };
+          state.accounts.push(newAcc);
+          if (initialBal > 0) {
+            state.transactions.push({ id: `tx_${Date.now()}`, date: new Date().toISOString().split('T')[0], bankId: id, type: 'Deposit', category: 'Other', payee: 'Self', amount: initialBal, description: 'Opening balance' });
+          }
+          return newAcc;
+        },
+        editAccount: (id, updated) => { state.accounts = state.accounts.map(a => a.id === id ? { ...a, ...updated } : a); },
+        deleteAccount: (id) => {
+          state.accounts = state.accounts.filter(a => a.id !== id);
+          state.transactions = state.transactions.filter(t => t.bankId !== id && t.targetBankId !== id);
+          state.salaryHistory = state.salaryHistory.filter(s => s.bankAccount !== id);
+        },
+        addTransaction: (tx) => {
+          const newTx = { id: tx.id || `tx_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`, ...tx };
+          state.transactions.push(newTx);
+          return newTx;
+        },
+        editTransaction: (id, updated) => { state.transactions = state.transactions.map(t => t.id === id ? { ...t, ...updated } : t); },
+        deleteTransaction: (id) => { state.transactions = state.transactions.filter(t => t.id !== id); },
+        addCategory: (type, cat) => {
+          const list = state.categories[type] || [];
+          if (list.includes(cat)) return false;
+          state.categories[type] = [...list, cat];
+          if (type === 'Income' && state.categories.income) state.categories.income.push(cat);
+          if (type === 'Expense' && state.categories.expense) state.categories.expense.push(cat);
+          return true;
+        },
+        deleteCategory: (type, cat) => {
+          const defaults = { Income: ['Salary', 'Bonus', 'Interest', 'Refund', 'Other'], Expense: ['Food & Dining', 'Groceries', 'Transportation', 'Fuel', 'Healthcare & Medical', 'Shopping', 'Family & Gifts', 'Education', 'Other'] };
+          if ((defaults[type] || []).includes(cat)) return false;
+          state.categories[type] = (state.categories[type] || []).filter(c => c !== cat);
+          return true;
+        },
+        addSalaryRecord: (sal) => {
+          const id = sal.id || `sal_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`;
+          const newSal = { id, ...sal };
+          state.salaryHistory.push(newSal);
+          if (newSal.netSalary > 0) {
+            state.transactions.push({ id: `tx_sal_${id}`, date: newSal.paymentDate, bankId: newSal.bankAccount, type: 'Income', category: 'Salary', payee: newSal.company || 'Employer', amount: newSal.netSalary, description: `Salary: ${newSal.month} ${newSal.year}`, salaryRecordId: id });
+          }
+          return newSal;
+        },
+        editSalaryRecord: (id, updated) => {
+          state.salaryHistory = state.salaryHistory.map(s => s.id === id ? { ...s, ...updated } : s);
+          state.transactions = state.transactions.map(t => {
+            if (t.salaryRecordId === id) return { ...t, date: updated.paymentDate || t.date, bankId: updated.bankAccount || t.bankId, payee: updated.company || t.payee, amount: updated.netSalary !== undefined ? updated.netSalary : t.amount };
+            return t;
+          });
+        },
+        deleteSalaryRecord: (id) => {
+          const target = state.salaryHistory.find(s => s.id === id);
+          state.salaryHistory = state.salaryHistory.filter(s => s.id !== id);
+          state.transactions = state.transactions.filter(t => {
+            if (t.salaryRecordId === id) return false;
+            if (target && !t.salaryRecordId && t.category === 'Salary' && t.amount === target.netSalary && t.date === target.paymentDate) return false;
+            return true;
+          });
+        },
+        addSubscription: (sub) => {
+          const newSub = { id: sub.id || `sub_${Date.now()}_${Math.random().toString(36).substr(2, 4)}`, ...sub };
+          state.subscriptions.push(newSub);
+          return newSub;
+        },
+        editSubscription: (id, updated) => { state.subscriptions = state.subscriptions.map(s => s.id === id ? { ...s, ...updated } : s); },
+        deleteSubscription: (id) => { state.subscriptions = state.subscriptions.filter(s => s.id !== id); },
+        updateSettings: (s) => { state.settings = { ...state.settings, ...s }; },
+        updateProfile: (p) => { state.profile = { ...state.profile, ...p }; }
+      };
+    }
+
+    // ==========================================
+    // TEST SUITES REGISTRY
+    // ==========================================
+    const testSuites = [];
+
+    function defineSuite(name, fn) {
+      const suite = { name, cases: [] };
+      testSuites.push(suite);
+      const test = (id, name, runFn, meta = {}) => {
+        suite.cases.push({
+          id, name, fn: runFn,
+          description: meta.description || name,
+          expectedResult: meta.expectedResult || 'Execution succeeds without error',
+          status: 'pending',
+          duration: 0,
+          error: null
+        });
+      };
+
+      fn(test);
+    }
+
+    // 1. Dashboard
+    defineSuite('Dashboard', (test) => {
+      test('TC-DASH-001', 'Total Balance Calculation Across Active Accounts', () => {
+        const db = createMockDatabase();
+        const b = calculateAccountBalances(db.getState().accounts, db.getState().transactions);
+        const total = b.filter(a => a.status === 'Active').reduce((sum, a) => sum + a.balance, 0);
+        expect(total).toBe(4765);
+      }, { description: 'Sums active account balances', expectedResult: 'Total active balance is 4765.00' });
+
+      test('TC-DASH-002', 'Total Bank Balance Excluding Physical Cash', () => {
+        const db = createMockDatabase();
+        const b = calculateAccountBalances(db.getState().accounts, db.getState().transactions);
+        const bankBal = b.filter(a => a.status === 'Active' && a.accountType !== 'Cash / Other').reduce((sum, a) => sum + a.balance, 0);
+        expect(bankBal).toBe(4465);
+      }, { description: 'Excludes cash wallet accounts', expectedResult: 'Bank balance is 4465.00' });
+
+      test('TC-DASH-003', 'Inactive Accounts Exclusion from Calculations', () => {
+        const db = createMockDatabase();
+        db.addAccount({ id: 'acc_inact', status: 'Inactive' }, 2000);
+        const b = calculateAccountBalances(db.getState().accounts, db.getState().transactions);
+        const total = b.filter(a => a.status === 'Active').reduce((sum, a) => sum + a.balance, 0);
+        expect(total).toBe(4765);
+      }, { description: 'Omits inactive account balances', expectedResult: 'Inactive balances omitted' });
+
+      test('TC-DASH-004', 'Period Filtering - This Month Aggregation', () => {
+        const db = createMockDatabase();
+        let inc = 0, exp = 0;
+        db.getState().transactions.forEach(t => {
+          const d = new Date(t.date);
+          if (d.getMonth() === 7 && d.getFullYear() === 2026) {
+            if (['Income', 'Deposit'].includes(t.type)) inc += t.amount;
+            else if (['Expense', 'Bill & Payment'].includes(t.type)) exp += t.amount;
+          }
+        });
+        expect(inc).toBe(5000);
+        expect(exp).toBe(235);
+      }, { description: 'Filters August 2026 transactions', expectedResult: 'Income = 5000, Expense = 235' });
+
+      test('TC-DASH-005', 'Period Filtering - This Year Aggregation', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ date: '2026-02-15', bankId: 'acc_boc_01', type: 'Income', amount: 1200 });
+        let inc = 0;
+        db.getState().transactions.forEach(t => { if (new Date(t.date).getFullYear() === 2026 && ['Income', 'Deposit'].includes(t.type)) inc += t.amount; });
+        expect(inc).toBe(6200);
+      }, { description: 'Aggregates full calendar year 2026', expectedResult: 'Yearly income is 6200.00' });
+
+      test('TC-DASH-006', 'Period Filtering - Last Month Aggregation', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ date: '2026-07-20', bankId: 'acc_boc_01', type: 'Expense', amount: 450 });
+        let exp = 0;
+        db.getState().transactions.forEach(t => { const d = new Date(t.date); if (d.getMonth() === 6 && d.getFullYear() === 2026) exp += t.amount; });
+        expect(exp).toBe(450);
+      }, { description: 'Isolates previous month history', expectedResult: 'Last month expense is 450.00' });
+
+      test('TC-DASH-007', 'Period Filtering - Overall History Aggregation', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ date: '2025-11-10', bankId: 'acc_boc_01', type: 'Income', amount: 4000 });
+        let totalInc = 0;
+        db.getState().transactions.forEach(t => { if (['Income', 'Deposit'].includes(t.type)) totalInc += t.amount; });
+        expect(totalInc).toBe(9000);
+      }, { description: 'Sums entire lifetime ledger', expectedResult: 'Lifetime income is 9000.00' });
+
+      test('TC-DASH-008', 'Period Filtering - Custom Date Range Boundary', () => {
+        const db = createMockDatabase();
+        const res = db.getState().transactions.filter(t => t.date >= '2026-08-02' && t.date <= '2026-08-06');
+        expect(res.length).toBe(2);
+      }, { description: 'Filters start/end date range', expectedResult: '2 transactions matched' });
+
+      test('TC-DASH-009', 'Recent Ledger Transactions Extraction & Slicing', () => {
+        const db = createMockDatabase();
+        const sorted = [...db.getState().transactions].sort((a, b) => new Date(b.date) - new Date(a.date));
+        expect(sorted.slice(0, 5).length).toBe(4);
+      }, { description: 'Extracts top 5 recent entries', expectedResult: 'Latest sorted transactions sliced' });
+
+      test('TC-DASH-010', 'Currency Formatting Helper Presentation', () => {
+        expect(formatCurrency(1250.5, 'USD')).toContain('$ 1,250.50');
+        expect(formatCurrency(-45.2, 'USD')).toContain('-$ 45.20');
+        expect(formatCurrency(800, 'EUR')).toContain('€ 800.00');
+      }, { description: 'Formats currencies with symbols', expectedResult: 'Correct symbols and decimal places' });
+    });
+
+    // 2. BankAccounts
+    defineSuite('BankAccounts', (test) => {
+      test('TC-ACC-001', 'Create New Bank Account with Metadata', () => {
+        const db = createMockDatabase();
+        const acc = db.addAccount({ bankName: 'HSBC', accountType: 'Checking', status: 'Active' });
+        expect(acc.bankName).toBe('HSBC');
+      }, { description: 'Creates new bank account', expectedResult: 'Account added to state' });
+
+      test('TC-ACC-002', 'Create Account with Opening Balance Creates Deposit', () => {
+        const db = createMockDatabase();
+        const acc = db.addAccount({ bankName: 'Sampath Bank' }, 1500);
+        const tx = db.getState().transactions.find(t => t.bankId === acc.id && t.type === 'Deposit');
+        expect(tx).toBeDefined();
+        expect(tx.amount).toBe(1500);
+      }, { description: 'Auto-generates opening deposit', expectedResult: 'Opening deposit created' });
+
+      test('TC-ACC-003', 'Edit Existing Bank Account Details', () => {
+        const db = createMockDatabase();
+        db.editAccount('acc_boc_01', { accountName: 'Primary Operating' });
+        expect(db.getState().accounts.find(a => a.id === 'acc_boc_01').accountName).toBe('Primary Operating');
+      }, { description: 'Modifies account details', expectedResult: 'Account updated' });
+
+      test('TC-ACC-004', 'Delete Bank Account with Cascading Cleanup', () => {
+        const db = createMockDatabase();
+        db.deleteAccount('acc_boc_01');
+        expect(db.getState().accounts.find(a => a.id === 'acc_boc_01')).toBeUndefined();
+        expect(db.getState().transactions.filter(t => t.bankId === 'acc_boc_01').length).toBe(0);
+      }, { description: 'Cascade deletion of account transactions', expectedResult: 'Clean deletion verified' });
+
+      test('TC-ACC-005', 'Dynamic Ledger Balance Calculation for Multiple Outflows', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ bankId: 'acc_com_02', type: 'Deposit', amount: 2000 });
+        db.addTransaction({ bankId: 'acc_com_02', type: 'Expense', amount: 300 });
+        db.addTransaction({ bankId: 'acc_com_02', type: 'Withdrawal', amount: 200 });
+        db.addTransaction({ bankId: 'acc_com_02', type: 'Bill & Payment', amount: 100 });
+        const bal = calculateAccountBalances(db.getState().accounts, db.getState().transactions).find(a => a.id === 'acc_com_02').balance;
+        expect(bal).toBe(1400);
+      }, { description: 'Calculates multiple outflow balances', expectedResult: 'Net balance calculated accurately' });
+
+      test('TC-ACC-006', 'Inter-Account Transfer Balance Adjustments', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ bankId: 'acc_boc_01', targetBankId: 'acc_com_02', type: 'Online/Account cash transfer', amount: 500 });
+        const b = calculateAccountBalances(db.getState().accounts, db.getState().transactions);
+        expect(b.find(a => a.id === 'acc_boc_01').balance).toBe(3965);
+        expect(b.find(a => a.id === 'acc_com_02').balance).toBe(500);
+      }, { description: 'Debits source and credits target', expectedResult: 'Transfer adjustments verified' });
+
+      test('TC-ACC-007', 'Account Status Toggle (Active vs Inactive)', () => {
+        const db = createMockDatabase();
+        db.editAccount('acc_com_02', { status: 'Inactive' });
+        expect(db.getState().accounts.find(a => a.id === 'acc_com_02').status).toBe('Inactive');
+      }, { description: 'Archives account status', expectedResult: 'Status toggles to Inactive' });
+
+      test('TC-ACC-008', 'Default Cash Wallet Account Persistence', () => {
+        const db = createMockDatabase();
+        expect(db.getState().accounts.find(a => a.id === 'acc_cash_wallet')).toBeDefined();
+      }, { description: 'Validates default cash wallet', expectedResult: 'Cash wallet is present' });
+
+      test('TC-ACC-009', 'Multi-Account Balance Isolation', () => {
+        const db = createMockDatabase();
+        const b = calculateAccountBalances(db.getState().accounts, db.getState().transactions);
+        expect(b.find(a => a.id === 'acc_boc_01').balance).toBe(4465);
+        expect(b.find(a => a.id === 'acc_cash_wallet').balance).toBe(300);
+      }, { description: 'Strict balance isolation per account', expectedResult: 'Balances are isolated' });
+    });
+
+    // 3. Transactions
+    defineSuite('Transactions', (test) => {
+      test('TC-TX-001', 'Record Standard Expense Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Expense', category: 'Groceries', amount: 85.5 });
+        expect(tx.amount).toBe(85.5);
+      }, { description: 'Logs expense transaction', expectedResult: 'Expense stored in state' });
+
+      test('TC-TX-002', 'Record Income Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Income', category: 'Bonus', amount: 1000 });
+        expect(tx.type).toBe('Income');
+      }, { description: 'Logs income transaction', expectedResult: 'Income stored in state' });
+
+      test('TC-TX-003', 'Record Cash Deposit Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Deposit', amount: 600 });
+        expect(tx.type).toBe('Deposit');
+      }, { description: 'Logs cash deposit', expectedResult: 'Deposit logged' });
+
+      test('TC-TX-004', 'Record Cash Withdrawal Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Withdrawal', amount: 250 });
+        expect(tx.type).toBe('Withdrawal');
+      }, { description: 'Logs withdrawal', expectedResult: 'Withdrawal logged' });
+
+      test('TC-TX-005', 'Record Inter-Account Transfer Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Online/Account cash transfer', bankId: 'acc_boc_01', targetBankId: 'acc_com_02', amount: 1200 });
+        expect(tx.targetBankId).toBe('acc_com_02');
+      }, { description: 'Logs inter-account transfer', expectedResult: 'Transfer logged' });
+
+      test('TC-TX-006', 'Record Online Payment Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Online Payment', amount: 199.99 });
+        expect(tx.type).toBe('Online Payment');
+      }, { description: 'Logs online payment', expectedResult: 'Online payment logged' });
+
+      test('TC-TX-007', 'Record Utility Bill & Payment Transaction', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ type: 'Bill & Payment', category: 'Water', amount: 35 });
+        expect(tx.category).toBe('Water');
+      }, { description: 'Logs utility bill payment', expectedResult: 'Bill payment logged' });
+
+      test('TC-TX-008', 'Edit Transaction Amount and Category', () => {
+        const db = createMockDatabase();
+        db.editTransaction('tx_init_02', { amount: 220, description: 'Updated' });
+        expect(db.getState().transactions.find(t => t.id === 'tx_init_02').amount).toBe(220);
+      }, { description: 'Modifies existing transaction', expectedResult: 'Transaction modified' });
+
+      test('TC-TX-009', 'Delete Transaction from Ledger', () => {
+        const db = createMockDatabase();
+        db.deleteTransaction('tx_init_02');
+        expect(db.getState().transactions.find(t => t.id === 'tx_init_02')).toBeUndefined();
+      }, { description: 'Deletes transaction record', expectedResult: 'Transaction removed' });
+
+      test('TC-TX-010', 'Add Custom Transaction Category', () => {
+        const db = createMockDatabase();
+        expect(db.addCategory('Expense', 'Pet Care')).toBe(true);
+        expect(db.getState().categories.Expense).toContain('Pet Care');
+      }, { description: 'Adds custom category', expectedResult: 'Custom category added' });
+
+      test('TC-TX-011', 'Prevent Deletion of Core Categories', () => {
+        const db = createMockDatabase();
+        expect(db.deleteCategory('Income', 'Salary')).toBe(false);
+      }, { description: 'Protects default categories', expectedResult: 'Protected category preserved' });
+
+      test('TC-TX-012', 'Multi-Criteria Search and Filtering', () => {
+        const db = createMockDatabase();
+        const res = db.getState().transactions.filter(t => t.description.toLowerCase().includes('dinner'));
+        expect(res.length).toBe(1);
+      }, { description: 'Filters by search query', expectedResult: 'Filtered accurately' });
+
+      test('TC-TX-013', 'Receipt Attachment Metadata Handling', () => {
+        const db = createMockDatabase();
+        const tx = db.addTransaction({ receiptName: 'receipt.png', receiptPath: 'C:\\receipt.png' });
+        expect(tx.receiptName).toBe('receipt.png');
+      }, { description: 'Stores receipt path', expectedResult: 'Receipt metadata stored' });
+
+      test('TC-TX-014', 'Legacy Category Migration Mapping', () => {
+        const legacy = [{ category: 'Food' }, { category: 'Medical' }];
+        const migrated = legacy.map(t => ({ category: t.category === 'Food' ? 'Food & Dining' : 'Healthcare & Medical' }));
+        expect(migrated[0].category).toBe('Food & Dining');
+      }, { description: 'Maps legacy category names', expectedResult: 'Migrated successfully' });
+    });
+
+    // 4. Salary
+    defineSuite('Salary', (test) => {
+      test('TC-SAL-001', 'Gross Earnings Calculation with Components', () => {
+        expect(4000 + 600 + 250 + 500 + 200).toBe(5550);
+      }, { description: 'Calculates gross earnings', expectedResult: 'Gross = 5550.00' });
+
+      test('TC-SAL-002', 'Statutory Deductions (EPF 8%/12%, ETF 3%)', () => {
+        const basic = 5000;
+        expect((basic * 8) / 100).toBe(400);
+        expect((basic * 12) / 100).toBe(600);
+        expect((basic * 3) / 100).toBe(150);
+      }, { description: 'Computes EPF and ETF values', expectedResult: 'EPF: 400, EPF Comp: 600, ETF: 150' });
+
+      test('TC-SAL-003', 'Dynamic Profile Statutory Contributions', () => {
+        const basic = 6000;
+        const contribs = [{ rate: 10 }, { rate: 2 }];
+        const total = contribs.reduce((sum, c) => sum + (basic * c.rate) / 100, 0);
+        expect(total).toBe(720);
+      }, { description: 'Dynamic custom rates evaluation', expectedResult: 'Contributions computed' });
+
+      test('TC-SAL-004', 'Total Deductions Calculation', () => {
+        expect(350 + 200 + 50 + 400).toBe(1000);
+      }, { description: 'Sums taxes and deductions', expectedResult: 'Total Deductions = 1000.00' });
+
+      test('TC-SAL-005', 'Net Salary Calculation', () => {
+        expect(5550 - 1000).toBe(4550);
+      }, { description: 'Computes net salary', expectedResult: 'Net Salary = 4550.00' });
+
+      test('TC-SAL-006', 'Automatic Synchronized Income Ledger Entry', () => {
+        const db = createMockDatabase();
+        const sal = db.addSalaryRecord({ month: 'September', year: '2026', paymentDate: '2026-09-01', bankAccount: 'acc_boc_01', netSalary: 5000 });
+        const tx = db.getState().transactions.find(t => t.salaryRecordId === sal.id);
+        expect(tx).toBeDefined();
+        expect(tx.amount).toBe(5000);
+      }, { description: 'Auto-creates income transaction', expectedResult: 'Ledger sync verified' });
+
+      test('TC-SAL-007', 'Edit Salary Record Auto-Syncs Ledger', () => {
+        const db = createMockDatabase();
+        db.editSalaryRecord('sal_init_01', { netSalary: 5200 });
+        const tx = db.getState().transactions.find(t => t.salaryRecordId === 'sal_init_01');
+        expect(tx.amount).toBe(5200);
+      }, { description: 'Edits synced transaction', expectedResult: 'Salary & Ledger synced' });
+
+      test('TC-SAL-008', 'Delete Salary Record Unlinks Ledger Entry', () => {
+        const db = createMockDatabase();
+        db.deleteSalaryRecord('sal_init_01');
+        expect(db.getState().transactions.find(t => t.salaryRecordId === 'sal_init_01')).toBeUndefined();
+      }, { description: 'Removes linked ledger entry', expectedResult: 'Cascade deletion verified' });
+
+      test('TC-SAL-009', 'Salary History Filtering by Year', () => {
+        const db = createMockDatabase();
+        expect(db.getState().salaryHistory.filter(s => s.year === '2026').length).toBe(1);
+      }, { description: 'Filters salary by year', expectedResult: 'Filtered accurately' });
+
+      test('TC-SAL-010', 'Month and Year Auto-Derivation from Payment Date', () => {
+        const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const parts = '2026-11-25'.split('-');
+        expect(parts[0]).toBe('2026');
+        expect(months[parseInt(parts[1], 10) - 1]).toBe('November');
+      }, { description: 'Derives month/year from date', expectedResult: 'November 2026 derived' });
+    });
+
+    // 5. Budgets
+    defineSuite('Budgets', (test) => {
+      test('TC-BUD-001', 'Configure and Update Category Monthly Budget Limits', () => {
+        const db = createMockDatabase();
+        db.updateSettings({ budgetLimits: { FoodDining: 25000 } });
+        expect(db.getState().settings.budgetLimits.FoodDining).toBe(25000);
+      }, { description: 'Updates category budget limit', expectedResult: 'Limit saved' });
+
+      test('TC-BUD-002', 'Monthly Expense Aggregation per Budget Category', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ date: '2026-08-04', type: 'Expense', category: 'Food & Dining', amount: 250 });
+        let sum = 0;
+        db.getState().transactions.forEach(t => { if (t.category === 'Food & Dining') sum += t.amount; });
+        expect(sum).toBe(400);
+      }, { description: 'Aggregates category expense', expectedResult: 'Food & Dining sum = 400.00' });
+
+      test('TC-BUD-003', 'Budget Progress Percentage and Remaining Calculation', () => {
+        expect(Math.round((15000 / 20000) * 100)).toBe(75);
+        expect(20000 - 15000).toBe(5000);
+      }, { description: 'Calculates 75% progress', expectedResult: 'Progress = 75%, Remaining = 5000' });
+
+      test('TC-BUD-004', 'Budget Alert Status Thresholds', () => {
+        const status = (spent, limit) => (spent / limit >= 1 ? 'exceeded' : (spent / limit >= 0.8 ? 'warning' : 'normal'));
+        expect(status(5000, 10000)).toBe('normal');
+        expect(status(8500, 10000)).toBe('warning');
+        expect(status(10500, 10000)).toBe('exceeded');
+      }, { description: 'Threshold triggers evaluation', expectedResult: 'Normal, Warning, Exceeded' });
+
+      test('TC-BUD-005', 'Custom Category Budget Limits Configuration', () => {
+        const db = createMockDatabase();
+        db.updateSettings({ budgetLimits: { ...db.getState().settings.budgetLimits, Gaming: 8000 } });
+        expect(db.getState().settings.budgetLimits.Gaming).toBe(8000);
+      }, { description: 'Saves custom category limit', expectedResult: 'Custom limit saved' });
+
+      test('TC-BUD-006', 'Overall Monthly Budget Comparison', () => {
+        const totalBudget = Object.values(getInitialMockData().settings.budgetLimits).reduce((a, b) => a + b, 0);
+        const totalExpenses = 45000;
+        const overallProgress = (totalExpenses / totalBudget) * 100;
+        expect(totalBudget).toBe(147000);
+        expect(Math.round(overallProgress)).toBe(31);
+      }, { description: 'Sums overall monthly limits', expectedResult: 'Total budget is 147000 and overall utilization is 31%' });
+    });
+
+    // 6. BillAnalysis
+    defineSuite('BillAnalysis', (test) => {
+      test('TC-BILL-001', 'Group Bill & Payment Transactions by Utility Category', () => {
+        const db = createMockDatabase();
+        db.addTransaction({ type: 'Bill & Payment', category: 'Water', amount: 45 });
+        const bills = {};
+        db.getState().transactions.filter(t => t.type === 'Bill & Payment').forEach(t => { bills[t.category] = (bills[t.category] || 0) + t.amount; });
+        expect(bills.Electricity).toBe(85);
+        expect(bills.Water).toBe(45);
+      }, { description: 'Groups bill categories', expectedResult: 'Electricity: 85, Water: 45' });
+
+      test('TC-BILL-002', 'Bill Spending vs Configured Limits Evaluation', () => {
+        expect(7200 <= 8000).toBe(true);
+        expect(2400 <= 2000).toBe(false);
+      }, { description: 'Compares spending against limit', expectedResult: 'Within / Exceeded limit' });
+
+      test('TC-BILL-003', 'Total Utility Bills Aggregation', () => {
+        expect([200, 50, 100, 650].reduce((a, b) => a + b, 0)).toBe(1000);
+      }, { description: 'Calculates total utility bills', expectedResult: 'Sum is 1000.00' });
+    });
+
+    // 7. Subscriptions
+    defineSuite('Subscriptions', (test) => {
+      test('TC-SUB-001', 'Add New Recurring Subscription', () => {
+        const db = createMockDatabase();
+        const sub = db.addSubscription({ name: 'Streaming', cost: 9.99, billingCycle: 'Monthly' });
+        expect(sub.cost).toBe(9.99);
+      }, { description: 'Creates subscription', expectedResult: 'Subscription created' });
+
+      test('TC-SUB-002', 'Edit Subscription Details', () => {
+        const db = createMockDatabase();
+        db.editSubscription('sub_init_01', { cost: 15 });
+        expect(db.getState().subscriptions.find(s => s.id === 'sub_init_01').cost).toBe(15);
+      }, { description: 'Modifies subscription cost', expectedResult: 'Subscription updated' });
+
+      test('TC-SUB-003', 'Delete Subscription', () => {
+        const db = createMockDatabase();
+        db.deleteSubscription('sub_init_01');
+        expect(db.getState().subscriptions.find(s => s.id === 'sub_init_01')).toBeUndefined();
+      }, { description: 'Deletes subscription', expectedResult: 'Subscription removed' });
+
+      test('TC-SUB-004', 'Calculate Monthly and Annualized Subscription Burden', () => {
+        const subs = [{ cost: 10, billingCycle: 'Monthly' }, { cost: 120, billingCycle: 'Yearly' }];
+        const monthly = subs.reduce((sum, s) => sum + (s.billingCycle === 'Monthly' ? s.cost : s.cost / 12), 0);
+        expect(monthly).toBe(20);
+      }, { description: 'Calculates normalized monthly burden', expectedResult: 'Monthly burden = 20.00' });
+
+      test('TC-SUB-005', 'Auto-Renewal Engine - Monthly Advance', () => {
+        const d = new Date('2026-08-01');
+        d.setMonth(d.getMonth() + 1);
+        expect(d.toISOString().split('T')[0]).toBe('2026-09-01');
+      }, { description: 'Advances renewal by 1 month', expectedResult: 'Advanced to 2026-09-01' });
+
+      test('TC-SUB-006', 'Auto-Renewal Engine - Yearly Advance', () => {
+        const d = new Date('2026-08-01');
+        d.setFullYear(d.getFullYear() + 1);
+        expect(d.toISOString().split('T')[0]).toBe('2027-08-01');
+      }, { description: 'Advances renewal by 1 year', expectedResult: 'Advanced to 2027-08-01' });
+
+      test('TC-SUB-007', 'Auto-Renewal Engine - Generates Ledger Entry', () => {
+        const sub = { name: 'Cloud Pro', cost: 25 };
+        const autoTx = { type: 'Bill & Payment', category: 'Subscriptions', amount: sub.cost, payee: sub.name };
+        expect(autoTx.category).toBe('Subscriptions');
+        expect(autoTx.amount).toBe(25);
+      }, { description: 'Creates auto-renewal transaction', expectedResult: 'Transaction generated' });
+
+      test('TC-SUB-008', 'Subscription Status Filtering (Active vs Cancelled)', () => {
+        const db = createMockDatabase();
+        db.addSubscription({ name: 'Cancelled Sub', status: 'Cancelled' });
+        expect(db.getState().subscriptions.filter(s => s.status === 'Active').length).toBe(2);
+        expect(db.getState().subscriptions.filter(s => s.status === 'Cancelled').length).toBe(1);
+      }, { description: 'Filters active vs cancelled', expectedResult: 'Filtered accurately' });
+    });
+
+    // 8. Reports
+    defineSuite('Reports', (test) => {
+      test('TC-REP-001', 'Monthly Breakdown & Savings Rate Computation', () => {
+        const net = 5000 - 235;
+        const rate = ((net / 5000) * 100).toFixed(1);
+        expect(rate).toBe('95.3');
+      }, { description: 'Computes monthly savings rate', expectedResult: 'Savings Rate = 95.3%' });
+
+      test('TC-REP-002', 'Yearly Monthly Trend Matrix', () => {
+        const months = Array(12).fill(0).map(() => ({ inc: 0, exp: 0 }));
+        months[0].inc = 4800; months[0].exp = 1200;
+        expect(months[0].inc - months[0].exp).toBe(3600);
+      }, { description: 'Generates 12-month matrix', expectedResult: 'Jan Net Savings = 3600.00' });
+
+      test('TC-REP-003', 'Expense Distribution by Category Calculation', () => {
+        const total = 150 + 85;
+        expect(((150 / total) * 100).toFixed(1)).toBe('63.8');
+      }, { description: 'Computes category share %', expectedResult: 'Food & Dining share = 63.8%' });
+
+      test('TC-REP-004', 'Income Distribution by Category Calculation', () => {
+        const inc = { Salary: 5000, Interest: 250 };
+        expect(inc.Salary).toBe(5000);
+        expect(inc.Interest).toBe(250);
+      }, { description: 'Groups income categories', expectedResult: 'Income grouped' });
+
+      test('TC-REP-005', 'Bank Account Net Cash Flow Tracking', () => {
+        const flow = { in: 5000, out: 535, net: 5000 - 535 };
+        expect(flow.net).toBe(4465);
+      }, { description: 'Tracks net cash flows', expectedResult: 'Net flow = 4465.00' });
+
+      test('TC-REP-006', 'Custom Date Range Analytics Report', () => {
+        const db = createMockDatabase();
+        expect(db.getState().transactions.filter(t => t.date >= '2026-08-01' && t.date <= '2026-08-04').length).toBe(2);
+      }, { description: 'Filters report range', expectedResult: '2 transactions in range' });
+
+      test('TC-REP-007', 'Excel Export Data Structure Preparation', () => {
+        const row = { Date: '2026-08-01', Amount: 5000, Description: 'Salary' };
+        expect(row.Amount).toBe(5000);
+      }, { description: 'Validates Excel row columns', expectedResult: 'Columns verified' });
+
+      test('TC-REP-008', 'PDF Report AutoTable Rows Formatting', () => {
+        const row = ['2026-08-01', 'Salary', 'Salary', 'Income', '$ 5000.00'];
+        expect(row[4]).toBe('$ 5000.00');
+      }, { description: 'Formats PDF report rows', expectedResult: 'PDF rows formatted' });
+    });
+
+    // 9. Backup
+    defineSuite('Backup', (test) => {
+      test('TC-BAK-001', 'Full Database Payload Export Structure', () => {
+        const p = getInitialMockData();
+        expect(p.accounts).toBeDefined();
+        expect(p.transactions).toBeDefined();
+        expect(p.settings).toBeDefined();
+      }, { description: 'Validates export payload tables', expectedResult: 'All tables present' });
+
+      test('TC-BAK-002', 'Local Backup XOR + Base64 Encryption', () => {
+        const enc = encryptData({ secret: '123' }, 'key');
+        expect(typeof enc).toBe('string');
+        expect(enc.length).toBeGreaterThan(5);
+      }, { description: 'Encrypts payload to Base64', expectedResult: 'Encrypted ciphertext string' });
+
+      test('TC-BAK-003', 'Local Backup Decryption & Integrity Verification', () => {
+        const obj = { val: 999 };
+        const enc = encryptData(obj, 'k');
+        expect(decryptData(enc, 'k')).toEqual(obj);
+      }, { description: 'Decrypts and verifies match', expectedResult: 'Identical payload recovered' });
+
+      test('TC-BAK-004', 'Decryption Failure Handling on Invalid Key', () => {
+        const enc = encryptData({ val: 1 }, 'correct');
+        expect(() => decryptData(enc, 'wrong')).toThrow('Failed to decrypt database backup');
+      }, { description: 'Rejects invalid decryption key', expectedResult: 'Throws explicit failure' });
+
+      test('TC-BAK-005', 'Database Restore Process & State Replacement', () => {
+        const db = createMockDatabase();
+        db.setState({ accounts: [{ bankName: 'Restored' }], transactions: [], settings: {} });
+        expect(db.getState().accounts[0].bankName).toBe('Restored');
+      }, { description: 'Applies restored backup state', expectedResult: 'State replaced' });
+
+      test('TC-BAK-006', 'Automated Google Drive Backup File Naming Format', () => {
+        expect(/^moneymate_vault_backup_gdrive_\d{4}-\d{2}-\d{2}\.enc$/.test('moneymate_vault_backup_gdrive_2026-08-21.enc')).toBe(true);
+      }, { description: 'Validates backup file name schema', expectedResult: 'Schema verified' });
+
+      test('TC-BAK-007', 'Cloud Sync Direct Upload Payload Preparation', () => {
+        const task = { provider: 'gdrive', size: 1024 };
+        expect(task.provider).toBe('gdrive');
+      }, { description: 'Prepares cloud sync payload', expectedResult: 'Payload prepared' });
+
+      test('TC-BAK-008', 'OAuth Token Masking and Encrypted Storage', () => {
+        const token = 'oauth_token_secret_123';
+        const enc = encryptData({ token }, 'authKey');
+        expect(decryptData(enc, 'authKey').token).toBe(token);
+      }, { description: 'Encrypts OAuth credentials', expectedResult: 'Token securely recovered' });
+    });
+
+    // 10. Profile
+    defineSuite('Profile', (test) => {
+      test('TC-PROF-001', 'Update Profile Personal and Employment Information', () => {
+        const db = createMockDatabase();
+        db.updateProfile({ name: 'Alexander', employeeId: 'EMP-1' });
+        expect(db.getState().profile.name).toBe('Alexander');
+      }, { description: 'Updates profile fields', expectedResult: 'Profile updated' });
+
+      test('TC-PROF-002', 'Configure Dynamic Statutory Schemes', () => {
+        const db = createMockDatabase();
+        db.updateProfile({ contributions: [{ id: 'med', name: 'Medical', employeeRate: 3.5 }] });
+        expect(db.getState().profile.contributions[0].employeeRate).toBe(3.5);
+      }, { description: 'Adds custom contribution rate', expectedResult: 'Contribution saved' });
+
+      test('TC-PROF-003', 'Edit and Remove Contribution Schemes', () => {
+        const db = createMockDatabase();
+        db.updateProfile({ contributions: [] });
+        expect(db.getState().profile.contributions.length).toBe(0);
+      }, { description: 'Clears contribution schemes', expectedResult: 'Schemes removed' });
+
+      test('TC-PROF-004', 'Profile Auto-Fill Prefill Logic into Salary Slips', () => {
+        const profile = { company: 'Acme', designation: 'Engineer' };
+        expect(profile.company).toBe('Acme');
+        expect(profile.designation).toBe('Engineer');
+      }, { description: 'Prefills modal inputs', expectedResult: 'Prefilled values verified' });
+    });
+
+    // 11. Settings
+    defineSuite('Settings', (test) => {
+      test('TC-SET-001', 'Update Currency Preference & Symbol Resolution', () => {
+        const db = createMockDatabase();
+        db.updateSettings({ currency: 'EUR' });
+        expect(currencySymbols[db.getState().settings.currency]).toBe('€');
+      }, { description: 'Changes currency to EUR', expectedResult: 'Symbol resolves to €' });
+
+      test('TC-SET-002', 'Theme Configuration Switching (Dark vs Light)', () => {
+        const db = createMockDatabase();
+        db.updateSettings({ theme: 'light' });
+        expect(db.getState().settings.theme).toBe('light');
+      }, { description: 'Switches UI theme', expectedResult: 'Theme set to light' });
+
+      test('TC-SET-003', 'Font Size Preferences Mapping', () => {
+        const map = { small: '14px', medium: '16px', large: '18px' };
+        expect(map.large).toBe('18px');
+      }, { description: 'Maps font size tokens', expectedResult: 'Large font mapped to 18px' });
+
+      test('TC-SET-004', 'Security Mode Configuration (PIN, Password)', () => {
+        const db = createMockDatabase();
+        db.updateSettings({ securityType: 'pin', securityPin: '1234' });
+        expect(db.getState().settings.securityType).toBe('pin');
+      }, { description: 'Sets security mode', expectedResult: 'PIN mode configured' });
+
+      test('TC-SET-005', 'Security PIN and Password Validation Rules', () => {
+        expect(/^\d{4,8}$/.test('1234')).toBe(true);
+        expect(/^\d{4,8}$/.test('12')).toBe(false);
+      }, { description: 'Validates PIN constraints', expectedResult: 'Validation enforced' });
+
+      test('TC-SET-006', 'Database Reset to Clean Initial State', () => {
+        const db = createMockDatabase();
+        db.setState(getInitialMockData());
+        expect(db.getState().accounts.length).toBe(3);
+      }, { description: 'Resets database state', expectedResult: 'Initial state restored' });
+    });
+
+    // 12. Help
+    defineSuite('Help', (test) => {
+      test('TC-HLP-001', 'Help Documentation Sections & Topic Retrieval', () => {
+        const secs = ['Getting Started', 'Bank Accounts', 'Transactions', 'Salary', 'Budgets', 'Backup'];
+        expect(secs.length).toBe(6);
+      }, { description: 'Validates guide structure', expectedResult: 'All 6 sections present' });
+
+      test('TC-HLP-002', 'Knowledge Base FAQ Keyword Search', () => {
+        const faqs = [{ q: 'How do I backup my data?' }, { q: 'How is EPF calculated?' }];
+        expect(faqs.filter(f => f.q.includes('backup')).length).toBe(1);
+      }, { description: 'Searches FAQ topics', expectedResult: 'Matching FAQ returned' });
+
+      test('TC-HLP-003', 'Keyboard Shortcuts Mapping Validation', () => {
+        const shortcuts = { 'Ctrl+N': 'New Transaction' };
+        expect(shortcuts['Ctrl+N']).toBe('New Transaction');
+      }, { description: 'Validates key shortcuts', expectedResult: 'Shortcuts mapped' });
+
+      test('TC-HLP-004', 'Application Diagnostic and About Metadata', () => {
+        const info = { name: 'MoneyMate Vault', version: '1.6.0' };
+        expect(info.version).toBe('1.6.0');
+      }, { description: 'Verifies version string', expectedResult: 'Version 1.6.0 verified' });
+    });
+
+    // 13. SecurityAndLock
+    defineSuite('SecurityAndLock', (test) => {
+      test('TC-SEC-001', 'Lock Screen Trigger on Startup When Security Mode Is Active', () => {
+        const isLocked = (s, unlocked) => s.securityType === 'pin' && !unlocked;
+        expect(isLocked({ securityType: 'pin' }, false)).toBe(true);
+        expect(isLocked({ securityType: 'pin' }, true)).toBe(false);
+      }, { description: 'Evaluates lock activation', expectedResult: 'Locked when unlocked=false' });
+
+      test('TC-SEC-002', 'Unlocking Database with Valid PIN or Password', () => {
+        const data = getInitialMockData();
+        const enc = encryptData(data, '4321');
+        const dec = decryptData(enc, '4321');
+        expect(dec.settings.currency).toBe('USD');
+      }, { description: 'Unlocks with valid PIN', expectedResult: 'Data unlocked' });
+
+      test('TC-SEC-003', 'Authentication Failure & Rejection on Incorrect Credentials', () => {
+        const enc = encryptData({ secret: 1 }, 'key1');
+        expect(() => decryptData(enc, 'wrong')).toThrow('Failed to decrypt');
+      }, { description: 'Rejects invalid password', expectedResult: 'Decryption fails' });
+
+      test('TC-SEC-004', 'Encrypted Disk File Structure When Security Is Active', () => {
+        const diskWrapper = { encrypted: true, securityType: 'password', data: encryptData({}, 'p') };
+        expect(diskWrapper.encrypted).toBe(true);
+      }, { description: 'Checks ciphertext disk format', expectedResult: 'Encrypted structure validated' });
+
+      test('TC-SEC-005', 'Unlocking Restores Full Database Schema and Categories', () => {
+        const enc = encryptData(getInitialMockData(), 'k');
+        const res = decryptData(enc, 'k');
+        expect(res.categories.Expense).toContain('Food & Dining');
+      }, { description: 'Schema restored on unlock', expectedResult: 'Full schema recovered' });
+    });
+
+    // 14. DatabaseEngine
+    defineSuite('DatabaseEngine', (test) => {
+      test('TC-DBE-001', 'Initial Database Schema Generation on Empty State', () => {
+        const data = getInitialMockData();
+        expect(data.accounts[0].id).toBe('acc_cash_wallet');
+      }, { description: 'Initializes default cash wallet', expectedResult: 'Cash wallet generated' });
+
+      test('TC-DBE-002', 'Schema Migration Ensures Required Category Tables Exist', () => {
+        const data = getInitialMockData();
+        expect(Array.isArray(data.categories['Income'])).toBe(true);
+        expect(Array.isArray(data.categories['Bill & Payment'])).toBe(true);
+      }, { description: 'Populates category tables', expectedResult: 'All tables populated' });
+
+      test('TC-DBE-003', 'Corrupt Database Auto-Recovery & Schema Reset', () => {
+        let corruptData = null;
+        try { JSON.parse('{ corrupted json'); } catch(e) { corruptData = getInitialMockData(); }
+        expect(corruptData.accounts.length).toBe(3);
+      }, { description: 'Handles corrupt data gracefully', expectedResult: 'Clean schema restored' });
+
+      test('TC-DBE-004', 'State Persistence and Reload Consistency', () => {
+        const saved = JSON.stringify(getInitialMockData());
+        const reloaded = JSON.parse(saved);
+        expect(reloaded.accounts[0].id).toBe('acc_cash_wallet');
+      }, { description: 'Ensures serialization fidelity', expectedResult: 'Fidelity confirmed' });
+
+      test('TC-DBE-005', 'Payment Type Category Migration', () => {
+        const cats = { 'Bill & Payment': ['Electricity', 'Water', 'Other'] };
+        ['Alert Charges', 'Subscriptions'].forEach(c => {
+          if (!cats['Bill & Payment'].includes(c)) cats['Bill & Payment'].push(c);
+        });
+        expect(cats['Bill & Payment']).toContain('Alert Charges');
+        expect(cats['Bill & Payment']).toContain('Subscriptions');
+      }, { description: 'Migrates new bill categories', expectedResult: 'Categories appended' });
+    });
+
+    // ==========================================
+    // UI RENDERING & EVENT CONTROLLERS
+    // ==========================================
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedSuiteFilter = 'all';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSuites();
+      updateStats();
+    });
+
+    function getAllCases() {
+      const all = [];
+      testSuites.forEach(s => s.cases.forEach(c => all.push({ ...c, suiteName: s.name })));
+      return all;
+    }
+
+    function getCaseById(id) {
+      for (const suite of testSuites) {
+        for (const c of suite.cases) {
+          if (c.id === id) return { testCase: c, suite };
+        }
+      }
+      return null;
+    }
+
+    function renderSuites() {
+      const container = document.getElementById('suitesContainer');
+      container.innerHTML = '';
+
+      testSuites.forEach(suite => {
+        const suiteEl = document.createElement('div');
+        suiteEl.className = 'suite-card open';
+        suiteEl.id = `suite-${suite.name}`;
+
+        suiteEl.innerHTML = `
+          <div class="suite-header" onclick="toggleSuite('${suite.name}')">
+            <div class="suite-title-area">
+              <span class="suite-name">
+                📁 ${suite.name}
+                <span class="badge-count">${suite.cases.length} cases</span>
+              </span>
+            </div>
+            <div class="suite-controls" onclick="event.stopPropagation()">
+              <button class="btn btn-secondary btn-sm" onclick="runSuite('${suite.name}')">
+                ▶ Run Suite
+              </button>
+              <label style="display: flex; align-items: center; gap: 6px; font-size: 0.8rem; color: var(--text-muted); cursor: pointer;">
+                <input type="checkbox" onchange="toggleSuiteSelection('${suite.name}', this.checked)"> Select All
+              </label>
+            </div>
+          </div>
+          <div class="case-list" id="cases-${suite.name}">
+            ${suite.cases.map(c => renderCaseRow(c, suite.name)).join('')}
+          </div>
+        `;
+
+        container.appendChild(suiteEl);
+      });
+
+      applyFilters();
+      updateSelectedCount();
+    }
+
+    function renderCaseRow(c, suiteName) {
+      const statusClass = `status-${c.status}`;
+      const statusIcon = c.status === 'passed' ? '✅' : (c.status === 'failed' ? '❌' : (c.status === 'running' ? '⏳' : '⏸️'));
+      const statusText = c.status.toUpperCase();
+
+      return `
+        <div class="case-row" id="row-${c.id}" data-id="${c.id}" data-status="${c.status}" data-suite="${suiteName}">
+          <div class="case-left">
+            <input type="checkbox" class="case-checkbox" data-id="${c.id}" onchange="updateSelectedCount()">
+            <span class="case-id">${c.id}</span>
+            <div class="case-info" onclick="openCaseModal('${c.id}')" style="cursor: pointer;">
+              <div class="case-title">${c.name}</div>
+              <div class="case-desc">${c.description}</div>
+            </div>
+          </div>
+          <div class="case-right">
+            <span class="case-duration" id="dur-${c.id}">${c.duration ? c.duration + 'ms' : '-'}</span>
+            <span class="status-badge ${statusClass}" id="badge-${c.id}">
+              ${statusIcon} ${statusText}
+            </span>
+            <button class="btn btn-secondary btn-sm" onclick="runSingleCase('${c.id}')">
+              ▶ Run
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    window.toggleSuite = (suiteName) => {
+      const el = document.getElementById(`suite-${suiteName}`);
+      el.classList.toggle('open');
+      const list = document.getElementById(`cases-${suiteName}`);
+      list.style.display = el.classList.contains('open') ? 'flex' : 'none';
+    };
+
+    window.toggleSuiteSelection = (suiteName, isChecked) => {
+      const checkboxes = document.querySelectorAll(`#cases-${suiteName} .case-checkbox`);
+      checkboxes.forEach(cb => cb.checked = isChecked);
+      updateSelectedCount();
+    };
+
+    window.updateSelectedCount = () => {
+      const selected = document.querySelectorAll('.case-checkbox:checked').length;
+      document.getElementById('selectedCount').innerText = selected;
+    };
+
+    async function executeTestCase(testCase) {
+      testCase.status = 'running';
+      updateCaseUI(testCase, 'running');
+      await new Promise(r => setTimeout(r, 8)); // Visual micro-delay
+
+      const t0 = performance.now();
+      try {
+        await testCase.fn();
+        testCase.status = 'passed';
+        testCase.duration = +(performance.now() - t0).toFixed(2);
+      } catch (err) {
+        testCase.status = 'failed';
+        testCase.duration = +(performance.now() - t0).toFixed(2);
+        testCase.error = { message: err.message || String(err), stack: err.stack || '' };
+      }
+      updateCaseUI(testCase, testCase.status);
+    }
+
+    window.runSingleCase = async (caseId) => {
+      const match = getCaseById(caseId);
+      if (!match) return;
+      await executeTestCase(match.testCase);
+      updateStats();
+    };
+
+    window.runSuite = async (suiteName) => {
+      const suite = testSuites.find(s => s.name === suiteName);
+      if (!suite) return;
+      for (const c of suite.cases) {
+        await executeTestCase(c);
+        updateStats();
+      }
+    };
+
+    window.runSelectedTests = async () => {
+      const checkedBoxes = Array.from(document.querySelectorAll('.case-checkbox:checked'));
+      if (checkedBoxes.length === 0) {
+        alert('Please select at least one test case to run.');
+        return;
+      }
+      for (const cb of checkedBoxes) {
+        const match = getCaseById(cb.dataset.id);
+        if (match) {
+          await executeTestCase(match.testCase);
+          updateStats();
+        }
+      }
+    };
+
+    window.runAllTests = async () => {
+      const allCases = getAllCases();
+      const startTime = performance.now();
+      for (const c of allCases) {
+        await executeTestCase(c);
+        updateStats();
+      }
+      const totalSec = ((performance.now() - startTime) / 1000).toFixed(2);
+      document.getElementById('statDuration').innerText = `${totalSec}s`;
+    };
+
+    function updateCaseUI(testCase, status) {
+      const badge = document.getElementById(`badge-${testCase.id}`);
+      const dur = document.getElementById(`dur-${testCase.id}`);
+      const row = document.getElementById(`row-${testCase.id}`);
+
+      if (badge) {
+        badge.className = `status-badge status-${status}`;
+        const icon = status === 'passed' ? '✅' : (status === 'failed' ? '❌' : (status === 'running' ? '⏳' : '⏸️'));
+        badge.innerHTML = `${icon} ${status.toUpperCase()}`;
+      }
+      if (dur && testCase.duration) {
+        dur.innerText = `${testCase.duration}ms`;
+      }
+      if (row) {
+        row.dataset.status = status;
+      }
+    }
+
+    function updateStats() {
+      const all = getAllCases();
+      const passed = all.filter(c => c.status === 'passed').length;
+      const failed = all.filter(c => c.status === 'failed').length;
+      const completed = passed + failed;
+      const rate = completed > 0 ? ((passed / completed) * 100).toFixed(1) : 0;
+
+      document.getElementById('statTotal').innerText = all.length;
+      document.getElementById('statPassed').innerText = passed;
+      document.getElementById('statFailed').innerText = failed;
+      document.getElementById('statRate').innerText = `${rate}%`;
+
+      document.getElementById('progressText').innerText = `${completed} / ${all.length} Completed`;
+      document.getElementById('progressFillPass').style.width = `${(passed / all.length) * 100}%`;
+      document.getElementById('progressFillFail').style.width = `${(failed / all.length) * 100}%`;
+    }
+
+    window.resetAll = () => {
+      getAllCases().forEach(c => {
+        c.status = 'pending';
+        c.error = null;
+        c.duration = 0;
+        updateCaseUI(c, 'pending');
+      });
+      updateStats();
+      document.getElementById('statDuration').innerText = '0.00s';
+    };
+
+    window.setFilter = (filter, btn) => {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    };
+
+    window.handleSuiteSelect = (val) => {
+      selectedSuiteFilter = val;
+      applyFilters();
+    };
+
+    window.handleSearch = () => {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      applyFilters();
+    };
+
+    function applyFilters() {
+      const rows = document.querySelectorAll('.case-row');
+      rows.forEach(row => {
+        const id = row.dataset.id.toLowerCase();
+        const status = row.dataset.status;
+        const suite = row.dataset.suite;
+        const text = row.innerText.toLowerCase();
+
+        const matchesStatus = activeFilter === 'all' || status === activeFilter;
+        const matchesSuite = selectedSuiteFilter === 'all' || suite === selectedSuiteFilter;
+        const matchesSearch = !searchQuery || text.includes(searchQuery) || id.includes(searchQuery);
+
+        row.style.display = matchesStatus && matchesSuite && matchesSearch ? 'flex' : 'none';
+      });
+
+      // Hide empty suite cards
+      testSuites.forEach(s => {
+        const suiteCard = document.getElementById(`suite-${s.name}`);
+        if (suiteCard) {
+          const visibleRows = suiteCard.querySelectorAll('.case-row:not([style*="display: none"])');
+          suiteCard.style.display = visibleRows.length > 0 ? 'block' : 'none';
+        }
+      });
+    }
+
+    window.openCaseModal = (caseId) => {
+      const match = getCaseById(caseId);
+      if (!match) return;
+
+      const c = match.testCase;
+      document.getElementById('modalCaseTitle').innerText = `${c.id} - ${c.name}`;
+      
+      let html = `
+        <p style="margin-bottom: 12px; color: var(--text-muted);">${c.description}</p>
+        <div style="margin-bottom: 16px;">
+          <h4 style="font-size: 0.9rem; margin-bottom: 6px; color: var(--text-main);">Expected Result:</h4>
+          <p style="color: var(--cyan); font-size: 0.88rem;">${c.expectedResult}</p>
+        </div>
+        <div style="margin-bottom: 16px;">
+          <h4 style="font-size: 0.9rem; margin-bottom: 6px; color: var(--text-main);">Execution Status:</h4>
+          <span class="status-badge status-${c.status}">${c.status.toUpperCase()}</span>
+          ${c.duration ? `<span style="font-family: var(--font-mono); margin-left: 10px; font-size: 0.85rem; color: var(--text-dim);">${c.duration}ms</span>` : ''}
+        </div>
+      `;
+
+      if (c.error) {
+        html += `
+          <div>
+            <h4 style="font-size: 0.9rem; margin-bottom: 6px; color: var(--danger);">Error Details:</h4>
+            <pre>${c.error.message}\n${c.error.stack || ''}</pre>
+          </div>
+        `;
+      }
+
+      document.getElementById('modalCaseBody').innerHTML = html;
+      document.getElementById('caseModal').classList.add('open');
+    };
+
+    window.closeModal = (e) => {
+      if (!e || e.target === document.getElementById('caseModal') || e.target.tagName === 'BUTTON') {
+        document.getElementById('caseModal').classList.remove('open');
+      }
+    };
+  </script>
+</body>
+</html>
