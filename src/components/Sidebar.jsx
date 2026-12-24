@@ -28,6 +28,21 @@ export default function Sidebar({ activeTab, onTabChange, onOpenAbout }) {
       )
     },
     {
+      id: 'account-analysis',
+      label: 'Account Analysis',
+      icon: (
+        <svg viewBox="0 0 24 24">
+          <rect x="2" y="4" width="20" height="7" rx="2" />
+          <line x1="2" y1="8" x2="22" y2="8" />
+          <path d="M6 19v-4" />
+          <path d="M10 19v-7" />
+          <path d="M14 19v-5" />
+          <path d="M18 19v-8" />
+          <line x1="3" y1="19" x2="21" y2="19" />
+        </svg>
+      )
+    },
+    {
       id: 'transactions',
       label: 'Transactions',
       icon: (

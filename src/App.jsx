@@ -4,6 +4,7 @@ import { ToastProvider } from './components/Toast';
 import Sidebar from './components/Sidebar';
 import Dashboard from './pages/Dashboard/Dashboard';
 import BankAccounts from './pages/BankAccounts/BankAccounts';
+import AccountAnalysis from './pages/AccountAnalysis/AccountAnalysis';
 import Transactions from './pages/Transactions/Transactions';
 import Salary from './pages/Salary/Salary';
 import Budgets from './pages/Budgets/Budgets';
@@ -64,6 +65,8 @@ function AppContent() {
         return <Dashboard onNavigate={setActiveTab} />;
       case 'accounts':
         return <BankAccounts />;
+      case 'account-analysis':
+        return <AccountAnalysis />;
       case 'transactions':
         return <Transactions />;
       case 'salary':

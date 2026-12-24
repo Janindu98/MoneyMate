@@ -1,10 +1,10 @@
 {
-  "timestamp": "2026-08-21T18:28:51.997Z",
-  "total": 100,
+  "timestamp": "2026-11-22T17:44:18.608Z",
+  "total": 102,
   "passed": 100,
-  "failed": 0,
-  "successRate": "100.0%",
-  "durationSeconds": "0.08",
+  "failed": 2,
+  "successRate": "98.0%",
+  "durationSeconds": "0.09",
   "cases": [
     {
       "id": "TC-DASH-001",
@@ -12,7 +12,7 @@
       "name": "Total Balance Calculation Across Active Accounts",
       "description": "Verifies current total balance sums all active accounts with calculated ledger balances",
       "status": "passed",
-      "duration": 0.72,
+      "duration": 0.67,
       "expectedResult": "Total balance correctly matches sum of active balances (4765.00)",
       "error": null
     },
@@ -22,7 +22,7 @@
       "name": "Total Bank Balance Excluding Physical Cash Accounts",
       "description": "Verifies total bank balance aggregates only bank accounts excluding Cash / Other accounts",
       "status": "passed",
-      "duration": 0.29,
+      "duration": 0.21,
       "expectedResult": "Total bank balance is 4465.00 (excluding 300 cash)",
       "error": null
     },
@@ -32,7 +32,7 @@
       "name": "Inactive Accounts Exclusion from Balance Calculations",
       "description": "Ensures accounts marked as Inactive are excluded from Dashboard total metrics",
       "status": "passed",
-      "duration": 1.27,
+      "duration": 2.63,
       "expectedResult": "Inactive account balance is omitted from active total",
       "error": null
     },
@@ -42,7 +42,7 @@
       "name": "Period Filtering - This Month Aggregation",
       "description": "Verifies monthly income, expense and net savings calculation for the current month",
       "status": "passed",
-      "duration": 0.6,
+      "duration": 0.34,
       "expectedResult": "Income = 5000, Expense = 235, Savings = 4765",
       "error": null
     },
@@ -52,7 +52,7 @@
       "name": "Period Filtering - This Year Aggregation",
       "description": "Verifies yearly income and expense rollup across all months in current calendar year",
       "status": "passed",
-      "duration": 0.41,
+      "duration": 0.39,
       "expectedResult": "Yearly income correctly includes all months (6200)",
       "error": null
     },
@@ -62,7 +62,7 @@
       "name": "Period Filtering - Last Month Aggregation",
       "description": "Verifies correct isolation of previous month transactions",
       "status": "passed",
-      "duration": 0.28,
+      "duration": 0.29,
       "expectedResult": "Only previous month transactions are counted (450)",
       "error": null
     },
@@ -72,7 +72,7 @@
       "name": "Period Filtering - Overall History Aggregation",
       "description": "Verifies overall lifetime history aggregates all historical transactions regardless of date",
       "status": "passed",
-      "duration": 0.42,
+      "duration": 0.41,
       "expectedResult": "Overall lifetime income equals 9000",
       "error": null
     },
@@ -82,7 +82,7 @@
       "name": "Period Filtering - Custom Date Range",
       "description": "Filters ledger transactions within custom start and end date boundary",
       "status": "passed",
-      "duration": 0.22,
+      "duration": 0.44,
       "expectedResult": "Returns exactly 2 transactions in range",
       "error": null
     },
@@ -92,7 +92,7 @@
       "name": "Recent Ledger Transactions Extraction & Slicing",
       "description": "Verifies recent transactions table shows latest items sorted in descending date order",
       "status": "passed",
-      "duration": 0.8,
+      "duration": 0.22,
       "expectedResult": "First transaction is latest (2026-08-10)",
       "error": null
     },
@@ -102,7 +102,7 @@
       "name": "Currency Formatting Helper Presentation",
       "description": "Validates currency symbols and formatting for positive, negative, and multi-currency values",
       "status": "passed",
-      "duration": 22.98,
+      "duration": 16.24,
       "expectedResult": "Formats correctly with appropriate symbols and two decimals",
       "error": null
     },
@@ -112,7 +112,7 @@
       "name": "Create New Bank Account with Metadata",
       "description": "Creates a new bank account and verifies all attributes are recorded in state",
       "status": "passed",
-      "duration": 0.49,
+      "duration": 0.32,
       "expectedResult": "Account created with designated fields",
       "error": null
     },
@@ -122,7 +122,7 @@
       "name": "Create Account with Initial Opening Balance Auto-Generates Ledger Deposit",
       "description": "Verifies that creating an account with an initial opening balance creates an automatic Deposit transaction in the ledger",
       "status": "passed",
-      "duration": 0.42,
+      "duration": 0.33,
       "expectedResult": "Automatic Deposit transaction created with amount 1500",
       "error": null
     },
@@ -132,7 +132,7 @@
       "name": "Edit Existing Bank Account Details",
       "description": "Updates bank account properties without affecting other account fields",
       "status": "passed",
-      "duration": 0.38,
+      "duration": 0.19,
       "expectedResult": "Account name and branch updated successfully",
       "error": null
     },
@@ -142,7 +142,7 @@
       "name": "Delete Bank Account with Cascading Cleanup",
       "description": "Deletes a bank account and verifies cascade removal of associated transactions and salary entries",
       "status": "passed",
-      "duration": 0.73,
+      "duration": 0.33,
       "expectedResult": "Account and all related records deleted cleanly",
       "error": null
     },
@@ -152,7 +152,7 @@
       "name": "Dynamic Ledger Balance Calculation for Multiple Transaction Outflows",
       "description": "Computes account balance correctly across Deposit, Expense, Withdrawal, Online Payment, and Bill & Payment",
       "status": "passed",
-      "duration": 0.39,
+      "duration": 0.23,
       "expectedResult": "Balance computed accurately as 1250.00",
       "error": null
     },
@@ -162,7 +162,7 @@
       "name": "Inter-Account Transfer Balance Adjustments",
       "description": "Verifies transfer transaction decreases source account balance and increases destination account balance",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.22,
       "expectedResult": "Source debited by 500, Destination credited by 500",
       "error": null
     },
@@ -172,7 +172,7 @@
       "name": "Account Status Toggle (Active vs Inactive)",
       "description": "Toggles status between Active and Inactive for account archiving",
       "status": "passed",
-      "duration": 0.35,
+      "duration": 0.19,
       "expectedResult": "Status toggles properly without loss of data",
       "error": null
     },
@@ -182,7 +182,7 @@
       "name": "Default Cash Wallet Account Persistence",
       "description": "Ensures the built-in Cash Wallet account is present and configured as Cash / Other",
       "status": "passed",
-      "duration": 0.17,
+      "duration": 0.14,
       "expectedResult": "Default Cash Wallet account is present",
       "error": null
     },
@@ -192,8 +192,28 @@
       "name": "Multi-Account Balance Isolation",
       "description": "Verifies transactions on one bank account do not leak or miscalculate other accounts",
       "status": "passed",
-      "duration": 0.18,
+      "duration": 0.17,
       "expectedResult": "Balances are strictly isolated to their respective accounts",
+      "error": null
+    },
+    {
+      "id": "TC-ACC-010",
+      "suite": "BankAccounts",
+      "name": "Bank Account Analysis - Separate Income and Outcome Calculations",
+      "description": "Verifies that transactions for an account are accurately separated into total income and total outcome",
+      "status": "passed",
+      "duration": 0.24,
+      "expectedResult": "Total income and outcome are computed separately and net flow matches ledger balance",
+      "error": null
+    },
+    {
+      "id": "TC-ACC-011",
+      "suite": "BankAccounts",
+      "name": "Bank Account Analysis - Monthly and Yearly Combo Chart Aggregations",
+      "description": "Generates 12-month data series for combo chart with monthly income, outcome, and net flow",
+      "status": "passed",
+      "duration": 0.28,
+      "expectedResult": "12-month series prepared with non-null numbers for combo chart",
       "error": null
     },
     {
@@ -232,7 +252,7 @@
       "name": "Record Cash Withdrawal Transaction",
       "description": "Records a Cash Withdrawal transaction",
       "status": "passed",
-      "duration": 0.1,
+      "duration": 0.09,
       "expectedResult": "Withdrawal transaction logged",
       "error": null
     },
@@ -252,7 +272,7 @@
       "name": "Record Online Payment Transaction",
       "description": "Records an Online Payment transaction with merchant payee",
       "status": "passed",
-      "duration": 0.1,
+      "duration": 0.09,
       "expectedResult": "Online Payment transaction logged",
       "error": null
     },
@@ -262,7 +282,7 @@
       "name": "Record Utility Bill & Payment Transaction",
       "description": "Records a Bill & Payment transaction with specific utility category",
       "status": "passed",
-      "duration": 0.09,
+      "duration": 0.08,
       "expectedResult": "Bill & Payment transaction logged",
       "error": null
     },
@@ -272,7 +292,7 @@
       "name": "Edit Transaction Amount and Category",
       "description": "Edits transaction attributes and verifies updated values in state",
       "status": "passed",
-      "duration": 0.2,
+      "duration": 0.19,
       "expectedResult": "Transaction successfully modified",
       "error": null
     },
@@ -282,7 +302,7 @@
       "name": "Delete Transaction from Ledger",
       "description": "Deletes a transaction and confirms its removal from state",
       "status": "passed",
-      "duration": 0.18,
+      "duration": 0.16,
       "expectedResult": "Transaction deleted",
       "error": null
     },
@@ -292,7 +312,7 @@
       "name": "Add Custom Transaction Category",
       "description": "Adds custom categories and prevents duplicate insertions",
       "status": "passed",
-      "duration": 0.27,
+      "duration": 0.24,
       "expectedResult": "Custom category added and duplicates prevented",
       "error": null
     },
@@ -302,7 +322,7 @@
       "name": "Prevent Deletion of Core Default Categories While Allowing Custom Deletion",
       "description": "Protects core system categories from accidental deletion while permitting custom category removal",
       "status": "passed",
-      "duration": 0.43,
+      "duration": 0.35,
       "expectedResult": "Default category protected; custom category deleted",
       "error": null
     },
@@ -312,7 +332,7 @@
       "name": "Multi-Criteria Search and Filtering",
       "description": "Performs multi-criteria filtering by search keyword and transaction type",
       "status": "passed",
-      "duration": 0.3,
+      "duration": 0.18,
       "expectedResult": "Matches accurate subsets of transactions",
       "error": null
     },
@@ -322,7 +342,7 @@
       "name": "Receipt Attachment Metadata Handling",
       "description": "Verifies receipt image attachment path is stored with the transaction",
       "status": "passed",
-      "duration": 0.21,
+      "duration": 0.11,
       "expectedResult": "Receipt metadata stored properly",
       "error": null
     },
@@ -332,7 +352,7 @@
       "name": "Legacy Category Migration Mapping",
       "description": "Tests automated schema migration from legacy category names to unified categories",
       "status": "passed",
-      "duration": 0.22,
+      "duration": 0.08,
       "expectedResult": "Food becomes Food & Dining, Medical becomes Healthcare & Medical",
       "error": null
     },
@@ -342,7 +362,7 @@
       "name": "Gross Earnings Calculation with Allowances, Bonus & Overtime",
       "description": "Calculates gross salary from basic salary and all additive components",
       "status": "passed",
-      "duration": 0.05,
+      "duration": 0.03,
       "expectedResult": "Gross Earnings is accurately calculated as 5550.00",
       "error": null
     },
@@ -352,7 +372,7 @@
       "name": "Statutory Deductions (EPF Employee 8%, EPF Employer 12%, ETF Employer 3%)",
       "description": "Calculates EPF and ETF statutory contributions from basic salary according to standard rates",
       "status": "passed",
-      "duration": 0.04,
+      "duration": 0.03,
       "expectedResult": "EPF Employee = 400, EPF Employer = 600, ETF Employer = 150",
       "error": null
     },
@@ -362,7 +382,7 @@
       "name": "Dynamic Profile Contributions Computation Based on Custom Rates",
       "description": "Evaluates custom statutory contribution rates configured in user profile",
       "status": "passed",
-      "duration": 0.08,
+      "duration": 0.06,
       "expectedResult": "Dynamic contributions computed accurately",
       "error": null
     },
@@ -392,7 +412,7 @@
       "name": "Automatic Synchronized Income Transaction Creation on Adding Salary Record",
       "description": "Verifies that adding a salary slip automatically creates a corresponding Income transaction in the ledger",
       "status": "passed",
-      "duration": 0.31,
+      "duration": 0.26,
       "expectedResult": "Income transaction created and linked via salaryRecordId",
       "error": null
     },
@@ -402,7 +422,7 @@
       "name": "Edit Salary Record Automatically Syncs Ledger Transaction",
       "description": "Edits salary record and verifies corresponding ledger transaction amounts and dates are updated in sync",
       "status": "passed",
-      "duration": 0.33,
+      "duration": 0.31,
       "expectedResult": "Salary record and ledger transaction updated in lockstep",
       "error": null
     },
@@ -412,7 +432,7 @@
       "name": "Delete Salary Record Automatically Unlinks / Removes Ledger Transaction",
       "description": "Deletes salary slip and verifies cascading removal of its generated ledger transaction",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.19,
       "expectedResult": "Salary record and linked transaction removed",
       "error": null
     },
@@ -422,7 +442,7 @@
       "name": "Salary History Filtering by Year and Month",
       "description": "Filters salary history slips by year",
       "status": "passed",
-      "duration": 0.22,
+      "duration": 0.2,
       "expectedResult": "Correct records returned per year filter",
       "error": null
     },
@@ -432,7 +452,7 @@
       "name": "Month and Year Auto-Derivation from Payment Date",
       "description": "Derives month name and year string from ISO payment date format YYYY-MM-DD",
       "status": "passed",
-      "duration": 0.06,
+      "duration": 0.07,
       "expectedResult": "Year is 2026 and Month is November",
       "error": null
     },
@@ -442,7 +462,7 @@
       "name": "Configure and Update Category Monthly Budget Limits",
       "description": "Updates budget limits across standard expense categories and verifies persistence",
       "status": "passed",
-      "duration": 0.19,
+      "duration": 0.18,
       "expectedResult": "Budget limits saved in settings",
       "error": null
     },
@@ -452,7 +472,7 @@
       "name": "Monthly Expense Aggregation per Budget Category",
       "description": "Aggregates all expense transactions for a specific category within the selected month",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.22,
       "expectedResult": "Category monthly expense accurately summed as 500.00",
       "error": null
     },
@@ -462,7 +482,7 @@
       "name": "Budget Progress Percentage and Remaining Budget Calculation",
       "description": "Calculates budget utilization percentage and remaining spendable allowance",
       "status": "passed",
-      "duration": 0.04,
+      "duration": 0.05,
       "expectedResult": "Progress is 75% and Remaining is 5000.00",
       "error": null
     },
@@ -482,7 +502,7 @@
       "name": "Custom Category Budget Limits Configuration",
       "description": "Allows users to configure and persist custom budget limits for non-standard categories",
       "status": "passed",
-      "duration": 0.21,
+      "duration": 0.19,
       "expectedResult": "Custom category budget limits saved properly",
       "error": null
     },
@@ -502,7 +522,7 @@
       "name": "Group Bill & Payment Transactions by Utility Category",
       "description": "Groups all Bill & Payment transactions by specific utility category for the month",
       "status": "passed",
-      "duration": 0.21,
+      "duration": 0.19,
       "expectedResult": "Electricity: 200, Water: 45, Internet: 60",
       "error": null
     },
@@ -522,7 +542,7 @@
       "name": "Total Utility Bills Aggregation and Percentage Distribution",
       "description": "Calculates total utility bills sum and individual category percentage shares",
       "status": "passed",
-      "duration": 0.06,
+      "duration": 0.08,
       "expectedResult": "Total bills sum is 1000 and Rent represents 65%",
       "error": null
     },
@@ -532,7 +552,7 @@
       "name": "Add New Recurring Subscription",
       "description": "Adds a recurring subscription with monthly billing cycle",
       "status": "passed",
-      "duration": 0.49,
+      "duration": 0.25,
       "expectedResult": "Subscription successfully created",
       "error": null
     },
@@ -542,7 +562,7 @@
       "name": "Edit Subscription Details & Billing Cost",
       "description": "Edits existing subscription attributes (cost, cycle, status)",
       "status": "passed",
-      "duration": 0.36,
+      "duration": 0.21,
       "expectedResult": "Subscription cost updated",
       "error": null
     },
@@ -552,7 +572,7 @@
       "name": "Delete Subscription",
       "description": "Deletes a subscription from the subscriptions list",
       "status": "passed",
-      "duration": 0.32,
+      "duration": 0.23,
       "expectedResult": "Subscription removed",
       "error": null
     },
@@ -562,7 +582,7 @@
       "name": "Calculate Monthly and Annualized Subscription Costs",
       "description": "Computes monthly and annualized cost across active subscriptions while ignoring cancelled ones",
       "status": "passed",
-      "duration": 0.15,
+      "duration": 0.13,
       "expectedResult": "Monthly cost is 40.00, Annual cost is 480.00",
       "error": null
     },
@@ -571,10 +591,10 @@
       "suite": "Subscriptions",
       "name": "Auto-Renewal Engine - Monthly Subscription Renewal & Date Advance",
       "description": "Detects due monthly subscription and advances nextRenewalDate by 1 month",
-      "status": "passed",
-      "duration": 0.42,
+      "status": "failed",
+      "duration": 0.46,
       "expectedResult": "nextRenewalDate advanced by 1 month to 2026-09-01",
-      "error": null
+      "error": "Expected \"2026-09-01\" (string) but received \"2026-12-01\" (string)"
     },
     {
       "id": "TC-SUB-006",
@@ -582,7 +602,7 @@
       "name": "Auto-Renewal Engine - Yearly Subscription Renewal & Date Advance",
       "description": "Detects due yearly subscription and advances nextRenewalDate by 1 year",
       "status": "passed",
-      "duration": 0.16,
+      "duration": 0.14,
       "expectedResult": "nextRenewalDate advanced by 1 year to 2027-08-01",
       "error": null
     },
@@ -591,10 +611,10 @@
       "suite": "Subscriptions",
       "name": "Auto-Renewal Engine - Automatic Generation of Ledger Renewal Transaction",
       "description": "Verifies auto-renewal engine automatically posts expense transaction into the ledger for renewed subscriptions",
-      "status": "passed",
-      "duration": 0.11,
+      "status": "failed",
+      "duration": 0.18,
       "expectedResult": "Bill & Payment transaction created with category \"Subscriptions\" and amount 25.00",
-      "error": null
+      "error": "Expected 1 (number) but received 4 (number)"
     },
     {
       "id": "TC-SUB-008",
@@ -602,7 +622,7 @@
       "name": "Subscription Status Filtering (Active vs Cancelled)",
       "description": "Filters subscriptions by status (Active vs Cancelled/Paused)",
       "status": "passed",
-      "duration": 0.31,
+      "duration": 0.43,
       "expectedResult": "Active and Cancelled subscriptions accurately segregated",
       "error": null
     },
@@ -612,7 +632,7 @@
       "name": "Monthly Financial Breakdown & Savings Rate Computation",
       "description": "Calculates monthly total income, total expenses, net savings, and savings rate percentage",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.69,
       "expectedResult": "Income: 5000, Expense: 235, Net Savings: 4765, Savings Rate: 95.3%",
       "error": null
     },
@@ -622,7 +642,7 @@
       "name": "Yearly Monthly-by-Month Financial Trend Matrix",
       "description": "Generates 12-month summary matrix for yearly report graphs and table breakdowns",
       "status": "passed",
-      "duration": 0.42,
+      "duration": 0.31,
       "expectedResult": "Jan Savings: 3600, Feb Savings: 3900",
       "error": null
     },
@@ -632,7 +652,7 @@
       "name": "Expense Distribution by Category Calculation",
       "description": "Calculates percentage share of each expense category against total expenses for pie chart rendering",
       "status": "passed",
-      "duration": 0.2,
+      "duration": 0.21,
       "expectedResult": "Food & Dining: 63.8%, Electricity: 36.2%",
       "error": null
     },
@@ -642,7 +662,7 @@
       "name": "Income Distribution by Category Calculation",
       "description": "Groups income streams into categories (Salary, Interest, Bonus, etc.)",
       "status": "passed",
-      "duration": 0.22,
+      "duration": 0.19,
       "expectedResult": "Salary: 5000, Interest: 250",
       "error": null
     },
@@ -652,7 +672,7 @@
       "name": "Bank Account Net Cash Flow Tracking",
       "description": "Verifies inflow, outflow, and net liquidity change for each individual bank account",
       "status": "passed",
-      "duration": 0.24,
+      "duration": 0.23,
       "expectedResult": "Account flows accurately matched",
       "error": null
     },
@@ -662,7 +682,7 @@
       "name": "Custom Date Range Financial Analytics Report",
       "description": "Generates report dataset bounded by custom date filters",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.14,
       "expectedResult": "Returns exactly 2 transactions",
       "error": null
     },
@@ -672,7 +692,7 @@
       "name": "Excel Export Data Structure Preparation",
       "description": "Validates that data prepared for Excel/XLSX export includes all required column mappings",
       "status": "passed",
-      "duration": 0.27,
+      "duration": 0.18,
       "expectedResult": "Formatted correctly for XLSX sheet generator",
       "error": null
     },
@@ -682,7 +702,7 @@
       "name": "PDF Report AutoTable Rows Formatting",
       "description": "Prepares formatted row arrays for jsPDF AutoTable report generation",
       "status": "passed",
-      "duration": 0.1,
+      "duration": 0.09,
       "expectedResult": "Compatible with jsPDF AutoTable structure",
       "error": null
     },
@@ -692,7 +712,7 @@
       "name": "Full Database Payload Export Structure",
       "description": "Verifies the complete backup payload includes all essential tables and collections",
       "status": "passed",
-      "duration": 0.21,
+      "duration": 0.15,
       "expectedResult": "All 7 main data models present in export payload",
       "error": null
     },
@@ -702,7 +722,7 @@
       "name": "Local Backup Encryption Using XOR + Base64 with Encryption Key",
       "description": "Encrypts payload using XOR cipher with key and encodes into Base64 string",
       "status": "passed",
-      "duration": 0.52,
+      "duration": 0.17,
       "expectedResult": "Payload successfully encrypted",
       "error": null
     },
@@ -712,7 +732,7 @@
       "name": "Local Backup Decryption and Data Integrity Verification",
       "description": "Decrypts encrypted backup string and verifies restored object exactly matches original payload",
       "status": "passed",
-      "duration": 0.24,
+      "duration": 0.27,
       "expectedResult": "Decrypted data is bit-for-bit identical to original payload",
       "error": null
     },
@@ -722,7 +742,7 @@
       "name": "Decryption Failure Handling on Invalid Key or Corrupted Payload",
       "description": "Throws error when attempting to decrypt with incorrect encryption key or malformed data",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.2,
       "expectedResult": "Throws explicit decryption failure error",
       "error": null
     },
@@ -732,7 +752,7 @@
       "name": "Database Restore Process & State Replacement",
       "description": "Applies restored backup object into database and validates state overwriting",
       "status": "passed",
-      "duration": 0.22,
+      "duration": 0.19,
       "expectedResult": "Database state updated to match restored data",
       "error": null
     },
@@ -742,7 +762,7 @@
       "name": "Automated Google Drive Backup File Naming Format",
       "description": "Validates automated Google drive backup naming pattern (moneymate_vault_backup_gdrive_YYYY-MM-DD.enc)",
       "status": "passed",
-      "duration": 0.1,
+      "duration": 0.11,
       "expectedResult": "File name matches exact schema",
       "error": null
     },
@@ -752,7 +772,7 @@
       "name": "Cloud Sync Direct Upload Payload Preparation",
       "description": "Constructs upload descriptor for direct cloud storage API transfers",
       "status": "passed",
-      "duration": 0.76,
+      "duration": 0.78,
       "expectedResult": "Upload descriptor prepared with encrypted payload length",
       "error": null
     },
@@ -762,7 +782,7 @@
       "name": "OAuth Token Masking and Encrypted Storage Representation",
       "description": "Ensures cloud refresh tokens and access tokens can be securely encrypted and recovered",
       "status": "passed",
-      "duration": 0.09,
+      "duration": 0.21,
       "expectedResult": "Token securely recovered",
       "error": null
     },
@@ -772,7 +792,7 @@
       "name": "Update Profile Personal and Employment Information",
       "description": "Updates and saves all user profile details in state",
       "status": "passed",
-      "duration": 0.2,
+      "duration": 0.23,
       "expectedResult": "Profile fields saved in state",
       "error": null
     },
@@ -782,7 +802,7 @@
       "name": "Configure Dynamic Statutory Contribution Schemes",
       "description": "Adds custom contribution schemes to user profile with custom employee and employer percentage rates",
       "status": "passed",
-      "duration": 0.24,
+      "duration": 0.23,
       "expectedResult": "Custom contribution scheme added to profile",
       "error": null
     },
@@ -792,7 +812,7 @@
       "name": "Edit and Remove Contribution Schemes from Profile",
       "description": "Modifies contribution rates and removes selected schemes from profile",
       "status": "passed",
-      "duration": 0.29,
+      "duration": 0.5,
       "expectedResult": "Rates modified and ETF contribution removed",
       "error": null
     },
@@ -802,7 +822,7 @@
       "name": "Profile Auto-Fill Prefill Logic into Salary Records",
       "description": "Tests logic that auto-populates Salary modal inputs from user profile configuration",
       "status": "passed",
-      "duration": 0.17,
+      "duration": 0.18,
       "expectedResult": "Salary inputs successfully prefilled from profile",
       "error": null
     },
@@ -812,7 +832,7 @@
       "name": "Update Currency Preference & Symbol Resolution",
       "description": "Changes default currency to EUR and verifies correct currency symbol resolution across app",
       "status": "passed",
-      "duration": 0.26,
+      "duration": 0.31,
       "expectedResult": "Currency changed to EUR and formats with € symbol",
       "error": null
     },
@@ -822,7 +842,7 @@
       "name": "Theme Configuration Switching (Dark vs Light)",
       "description": "Switches application visual theme preference between dark and light modes",
       "status": "passed",
-      "duration": 0.57,
+      "duration": 0.21,
       "expectedResult": "Theme preference toggles properly",
       "error": null
     },
@@ -842,7 +862,7 @@
       "name": "Security Mode Configuration (None, PIN, Password)",
       "description": "Configures lock screen security mode with PIN and Password credentials",
       "status": "passed",
-      "duration": 0.21,
+      "duration": 0.23,
       "expectedResult": "Security modes configured and saved in settings",
       "error": null
     },
@@ -852,7 +872,7 @@
       "name": "Security PIN and Password Validation Rules",
       "description": "Tests validation constraints for 4-8 digit numeric PINs and minimum 6-character passwords",
       "status": "passed",
-      "duration": 0.13,
+      "duration": 0.18,
       "expectedResult": "Valid credentials pass; invalid formats rejected",
       "error": null
     },
@@ -862,7 +882,7 @@
       "name": "Database Reset to Clean Initial State",
       "description": "Resets database state back to initial default configuration",
       "status": "passed",
-      "duration": 0.23,
+      "duration": 0.25,
       "expectedResult": "Database restored to initial state",
       "error": null
     },
@@ -872,7 +892,7 @@
       "name": "Help Documentation Sections & Topic Retrieval",
       "description": "Verifies the structure of all Help and User Guide knowledge base modules",
       "status": "passed",
-      "duration": 0.09,
+      "duration": 0.11,
       "expectedResult": "All 6 key documentation sections present",
       "error": null
     },
@@ -892,7 +912,7 @@
       "name": "Keyboard Shortcuts Mapping Validation",
       "description": "Validates keyboard shortcut key combinations and associated action handlers",
       "status": "passed",
-      "duration": 0.06,
+      "duration": 0.05,
       "expectedResult": "Key shortcuts defined and mapped",
       "error": null
     },
@@ -902,7 +922,7 @@
       "name": "Application Diagnostic and About Metadata",
       "description": "Verifies About modal metadata and application diagnostic information",
       "status": "passed",
-      "duration": 0.04,
+      "duration": 0.03,
       "expectedResult": "App metadata matches version 1.6.0",
       "error": null
     },
@@ -922,7 +942,7 @@
       "name": "Unlocking Database with Valid PIN or Password",
       "description": "Successfully decrypts and unlocks database when provided with correct PIN",
       "status": "passed",
-      "duration": 1.09,
+      "duration": 1.24,
       "expectedResult": "Database unlocked and schema intact",
       "error": null
     },
@@ -932,7 +952,7 @@
       "name": "Authentication Failure & Rejection on Incorrect Credentials",
       "description": "Rejects unlock attempt and prevents data access when wrong credential is entered",
       "status": "passed",
-      "duration": 1.31,
+      "duration": 1.08,
       "expectedResult": "Decryption fails and database remains locked",
       "error": null
     },
@@ -942,7 +962,7 @@
       "name": "Encrypted Disk File Structure When Security Mode Is Active",
       "description": "Verifies encrypted JSON wrapper written to disk hides sensitive financial data",
       "status": "passed",
-      "duration": 1.09,
+      "duration": 0.53,
       "expectedResult": "File contains ciphertext without plaintext transaction leak",
       "error": null
     },
@@ -952,7 +972,7 @@
       "name": "Unlocking Restores Full Database Schema and Categories",
       "description": "Confirms that after unlocking, all accounts, categories, and settings are fully restored",
       "status": "passed",
-      "duration": 1.04,
+      "duration": 1.44,
       "expectedResult": "Complete operational schema restored",
       "error": null
     },
@@ -962,7 +982,7 @@
       "name": "Initial Database Schema Generation on Empty / New File",
       "description": "Initializes and writes fresh default schema when database file does not exist",
       "status": "passed",
-      "duration": 2.19,
+      "duration": 3.95,
       "expectedResult": "Initial database created with default cash account",
       "error": null
     },
@@ -972,7 +992,7 @@
       "name": "Schema Migration Ensures All Required Payment Category Tables Exist",
       "description": "Automatically patches missing category dictionaries and settings on load via ensureSchema",
       "status": "passed",
-      "duration": 2.72,
+      "duration": 14.62,
       "expectedResult": "All 7 category tables populated with defaults",
       "error": null
     },
@@ -982,7 +1002,7 @@
       "name": "Corrupt Database Auto-Recovery & Schema Reset",
       "description": "Detects corrupted JSON file and recovers gracefully by initializing fresh default state",
       "status": "passed",
-      "duration": 1.88,
+      "duration": 2.68,
       "expectedResult": "Corrupted file handled gracefully and state restored to default",
       "error": null
     },
@@ -992,7 +1012,7 @@
       "name": "State Persistence and Reload Consistency",
       "description": "Saves data modifications to disk and verifies exact state is loaded by subsequent instances",
       "status": "passed",
-      "duration": 2.85,
+      "duration": 18.31,
       "expectedResult": "State persisted and recovered identically",
       "error": null
     },

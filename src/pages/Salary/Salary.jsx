@@ -198,10 +198,11 @@ export default function Salary() {
     const otherDedVal = parseFloat(otherDeduction) || 0;
 
     // Auto calculations
-    const grossEarnings = basic + fixedAllow + otherAllow + bonusVal + otVal;
-    const totalDeductions = taxVal + loanVal + otherDedVal + employeeContributionsSum;
-    const netSalary = grossEarnings - totalDeductions;
-    const netAllowance = fixedAllow + otherAllow;
+    const roundCents = (val) => Math.round((val + Number.EPSILON) * 100) / 100;
+    const grossEarnings = roundCents(basic + fixedAllow + otherAllow + bonusVal + otVal);
+    const totalDeductions = roundCents(taxVal + loanVal + otherDedVal + employeeContributionsSum);
+    const netSalary = roundCents(grossEarnings - totalDeductions);
+    const netAllowance = roundCents(fixedAllow + otherAllow);
 
     // Derive correct month/year from date on submit
     const dateParts = paymentDate.split('-');
@@ -783,6 +784,7 @@ export default function Salary() {
                   onChange={e => handleBasicSalaryChange(e.target.value)} 
                   placeholder="0.00" 
                   min="0"
+                  step="0.01"
                   required 
                 />
               </div>
@@ -795,6 +797,7 @@ export default function Salary() {
                   onChange={e => setFixedAllowance(e.target.value)} 
                   placeholder="0.00" 
                   min="0"
+                  step="0.01"
                   required 
                 />
               </div>
@@ -803,15 +806,15 @@ export default function Salary() {
             <div className="form-row-3" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px' }}>
               <div className="form-group">
                 <label>Other Allowances</label>
-                <input type="number" className="input-ctrl" value={otherAllowances} onChange={e => setOtherAllowances(e.target.value)} placeholder="0.00" min="0" />
+                <input type="number" className="input-ctrl" value={otherAllowances} onChange={e => setOtherAllowances(e.target.value)} placeholder="0.00" min="0" step="0.01" />
               </div>
               <div className="form-group">
                 <label>Bonus</label>
-                <input type="number" className="input-ctrl" value={bonus} onChange={e => setBonus(e.target.value)} placeholder="0.00" min="0" />
+                <input type="number" className="input-ctrl" value={bonus} onChange={e => setBonus(e.target.value)} placeholder="0.00" min="0" step="0.01" />
               </div>
               <div className="form-group">
                 <label>Overtime Pay</label>
-                <input type="number" className="input-ctrl" value={overtime} onChange={e => setOvertime(e.target.value)} placeholder="0.00" min="0" />
+                <input type="number" className="input-ctrl" value={overtime} onChange={e => setOvertime(e.target.value)} placeholder="0.00" min="0" step="0.01" />
               </div>
             </div>
 
@@ -863,7 +866,7 @@ export default function Salary() {
             <div className="form-row-3" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '16px', marginTop: '10px' }}>
               <div className="form-group">
                 <label>Tax Deducted</label>
-                <input type="number" className="input-ctrl" value={tax} onChange={e => setTax(e.target.value)} placeholder="0.00" min="0" />
+                <input type="number" className="input-ctrl" value={tax} onChange={e => setTax(e.target.value)} placeholder="0.00" min="0" step="0.01" />
               </div>
               <div className="form-group">
                 <label>Tax Type</label>
@@ -877,13 +880,13 @@ export default function Salary() {
               </div>
               <div className="form-group">
                 <label>Loan Deductions</label>
-                <input type="number" className="input-ctrl" value={loanDeduction} onChange={e => setLoanDeduction(e.target.value)} placeholder="0.00" min="0" />
+                <input type="number" className="input-ctrl" value={loanDeduction} onChange={e => setLoanDeduction(e.target.value)} placeholder="0.00" min="0" step="0.01" />
               </div>
             </div>
 
             <div className="form-group" style={{ marginTop: '10px' }}>
               <label>Other Deductions</label>
-              <input type="number" className="input-ctrl" value={otherDeduction} onChange={e => setOtherDeduction(e.target.value)} placeholder="0.00" min="0" />
+              <input type="number" className="input-ctrl" value={otherDeduction} onChange={e => setOtherDeduction(e.target.value)} placeholder="0.00" min="0" step="0.01" />
             </div>
 
             <div className="form-row-2" style={{ marginTop: '14px', borderTop: '1px solid var(--border-color)', paddingTop: '14px' }}>
