@@ -19,6 +19,93 @@ export default function Dashboard({ onNavigate }) {
     .filter(a => a.status === 'Active' && a.accountType !== 'Cash / Other')
     .reduce((sum, a) => sum + a.balance, 0);
 
+  // Group active account balances by accountType (only include types that have an account)
+  const accountTypeOrder = ['Savings', 'Checking', 'Credit Card', 'Investment', 'Cash / Other'];
+  const accountTypeMeta = {
+    Savings: {
+      color: '#10b981',
+      gradient: 'var(--success-gradient)',
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+          <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3" />
+        </svg>
+      )
+    },
+    Checking: {
+      color: '#3b82f6',
+      gradient: 'var(--card-blue-gradient)',
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+        </svg>
+      )
+    },
+    'Credit Card': {
+      color: '#f43f5e',
+      gradient: 'var(--danger-gradient)',
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+          <rect x="2" y="5" width="20" height="14" rx="2" />
+          <line x1="2" y1="10" x2="22" y2="10" />
+          <line x1="6" y1="15" x2="10" y2="15" />
+        </svg>
+      )
+    },
+    Investment: {
+      color: '#a855f7',
+      gradient: 'var(--card-purple-gradient)',
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+          <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+          <polyline points="17 6 23 6 23 12" />
+        </svg>
+      )
+    },
+    'Cash / Other': {
+      color: '#f59e0b',
+      gradient: 'var(--warning-gradient)',
+      icon: (
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+          <rect x="2" y="6" width="20" height="12" rx="2" />
+          <circle cx="12" cy="12" r="2.5" />
+          <path d="M6 12h.01M18 12h.01" />
+        </svg>
+      )
+    }
+  };
+
+  const defaultTypeMeta = {
+    color: '#6366f1',
+    gradient: 'var(--accent-gradient)',
+    icon: (
+      <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" strokeWidth="2">
+        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+      </svg>
+    )
+  };
+
+  const balanceByTypeMap = {};
+  accounts
+    .filter(a => a.status === 'Active')
+    .forEach(acc => {
+      const type = acc.accountType || 'Cash / Other';
+      if (!balanceByTypeMap[type]) {
+        balanceByTypeMap[type] = { type, balance: 0, count: 0 };
+      }
+      balanceByTypeMap[type].balance += acc.balance || 0;
+      balanceByTypeMap[type].count += 1;
+    });
+
+  const balancesByType = Object.values(balanceByTypeMap).sort((a, b) => {
+    const idxA = accountTypeOrder.indexOf(a.type);
+    const idxB = accountTypeOrder.indexOf(b.type);
+    if (idxA === -1 && idxB === -1) return a.type.localeCompare(b.type);
+    if (idxA === -1) return 1;
+    if (idxB === -1) return -1;
+    return idxA - idxB;
+  });
+
   // Find aggregates based on selected period
   const now = new Date();
   const currentMonth = now.getMonth();
@@ -194,6 +281,49 @@ export default function Dashboard({ onNavigate }) {
           </div>
         </div>
       </div>
+
+      {/* Balances grouped by account type (only shown for types with active accounts) */}
+      {balancesByType.length > 0 && (
+        <div>
+          <div style={{
+            fontSize: '0.8rem',
+            fontWeight: 700,
+            color: 'var(--text-secondary)',
+            textTransform: 'uppercase',
+            letterSpacing: '0.06em',
+            marginBottom: '12px'
+          }}>
+            Total Balance by Account Type
+          </div>
+          <div className="grid-3" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(230px, 1fr))', gap: '16px' }}>
+            {balancesByType.map(({ type, balance, count }) => {
+              const meta = accountTypeMeta[type] || defaultTypeMeta;
+              return (
+                <div key={type} className="panel stat-card" style={{ padding: '18px 20px' }}>
+                  <div className="stat-info">
+                    <span className="stat-label">{type}</span>
+                    <span
+                      className="stat-value"
+                      style={{
+                        fontSize: '1.35rem',
+                        color: balance < 0 ? '#f43f5e' : meta.color
+                      }}
+                    >
+                      {formatCurrency(balance, settings.currency)}
+                    </span>
+                    <span className="stat-trend" style={{ color: 'var(--text-muted)' }}>
+                      {count} active {count === 1 ? 'account' : 'accounts'}
+                    </span>
+                  </div>
+                  <div className="stat-icon" style={{ background: meta.gradient, width: '40px', height: '40px' }}>
+                    {meta.icon}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
 
       <div className="grid-3" style={{ gridTemplateColumns: '1fr 1fr' }}>
         <div className="panel stat-card" style={{ display: 'block', padding: '18px 24px' }}>
