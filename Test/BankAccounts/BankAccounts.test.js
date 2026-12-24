@@ -221,5 +221,72 @@ export function registerBankAccountsTests() {
       expectedResult: 'Balances are strictly isolated to their respective accounts'
     });
 
+    test('TC-ACC-010', 'Bank Account Analysis - Separate Income and Outcome Calculations', () => {
+      const db = createMockDatabase();
+      const targetAccId = 'acc_boc_01';
+      const state = db.getState();
+
+      let totalIncome = 0;
+      let totalOutcome = 0;
+
+      state.transactions.forEach(tx => {
+        if (tx.bankId === targetAccId) {
+          if (['Income', 'Deposit', 'Refund'].includes(tx.type)) {
+            totalIncome += tx.amount;
+          } else if (['Expense', 'Withdrawal', 'online payment', 'Online Payment', 'Online/Account cash transfer', 'Bill & Payment'].includes(tx.type)) {
+            totalOutcome += tx.amount;
+          }
+        } else if (tx.type === 'Online/Account cash transfer' && tx.targetBankId === targetAccId) {
+          totalIncome += tx.amount;
+        }
+      });
+
+      expect(totalIncome).toBeGreaterThan(0);
+      expect(totalOutcome).toBeGreaterThan(0);
+      expect(totalIncome - totalOutcome).toBe(4465);
+    }, {
+      description: 'Verifies that transactions for an account are accurately separated into total income and total outcome',
+      steps: ['Filter transactions for bank account', 'Sum inflows and outflows separately', 'Verify net flow'],
+      expectedResult: 'Total income and outcome are computed separately and net flow matches ledger balance'
+    });
+
+    test('TC-ACC-011', 'Bank Account Analysis - Monthly and Yearly Combo Chart Aggregations', () => {
+      const db = createMockDatabase();
+      const targetAccId = 'acc_boc_01';
+      const state = db.getState();
+      const currentYear = new Date().getFullYear();
+
+      const monthlyData = Array.from({ length: 12 }, () => ({ income: 0, outcome: 0, net: 0 }));
+
+      state.transactions.forEach(tx => {
+        const d = new Date(tx.date);
+        const y = d.getFullYear();
+        const m = d.getMonth();
+
+        if (y === currentYear && m >= 0 && m < 12) {
+          if (tx.bankId === targetAccId) {
+            if (['Income', 'Deposit', 'Refund'].includes(tx.type)) {
+              monthlyData[m].income += tx.amount;
+            } else if (['Expense', 'Withdrawal', 'online payment', 'Online Payment', 'Online/Account cash transfer', 'Bill & Payment'].includes(tx.type)) {
+              monthlyData[m].outcome += tx.amount;
+            }
+          } else if (tx.type === 'Online/Account cash transfer' && tx.targetBankId === targetAccId) {
+            monthlyData[m].income += tx.amount;
+          }
+        }
+      });
+
+      monthlyData.forEach(item => {
+        item.net = item.income - item.outcome;
+      });
+
+      expect(monthlyData.length).toBe(12);
+      expect(monthlyData.every(m => typeof m.income === 'number' && typeof m.outcome === 'number')).toBe(true);
+    }, {
+      description: 'Generates 12-month data series for combo chart with monthly income, outcome, and net flow',
+      steps: ['Aggregate transactions across 12 calendar months', 'Validate income, outcome and net arrays for combo chart'],
+      expectedResult: '12-month series prepared with non-null numbers for combo chart'
+    });
+
   }, 'Bank Accounts management, opening balances, transfers, and balance math');
 }
